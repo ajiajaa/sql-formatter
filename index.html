@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liquid SQL Formatter</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
+            mono: ['"SF Mono"', '"JetBrains Mono"', '"Fira Code"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       APPLE LIQUID GLASS (iOS 26 / macOS TAHOE INSPIRED) DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-base: #eef4fb;
+      --glass-surface: rgba(255, 255, 255, 0.44);
+      --glass-surface-elevated: rgba(255, 255, 255, 0.62);
+      --glass-well: rgba(255, 255, 255, 0.36);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-border-subtle: rgba(148, 163, 184, 0.24);
+      --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 0 rgba(255, 255, 255, 0.25);
+      --glass-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.13), 0 4px 18px -4px rgba(15, 23, 42, 0.06);
+      --specular-color: rgba(255, 255, 255, 0.55);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --gutter-text: #94a3b8;
+      --gutter-border: rgba(148, 163, 184, 0.22);
+      --accent-blue: #007aff;
+      --accent-cyan: #06b6d4;
+      --accent-indigo: #5856d6;
+      --scrollbar-thumb: rgba(100, 116, 139, 0.28);
+      --scrollbar-thumb-hover: rgba(100, 116, 139, 0.46);
+    }
+
+    html.dark {
+      --bg-base: #060913;
+      --glass-surface: rgba(20, 26, 42, 0.52);
+      --glass-surface-elevated: rgba(30, 38, 60, 0.68);
+      --glass-well: rgba(10, 14, 24, 0.46);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-border-subtle: rgba(255, 255, 255, 0.08);
+      --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 0 rgba(255, 255, 255, 0.04);
+      --glass-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.65), 0 6px 24px -4px rgba(0, 0, 0, 0.4);
+      --specular-color: rgba(125, 211, 252, 0.14);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --gutter-text: #64748b;
+      --gutter-border: rgba(255, 255, 255, 0.08);
+      --accent-blue: #0a84ff;
+      --accent-cyan: #22d3ee;
+      --accent-indigo: #7c7aff;
+      --scrollbar-thumb: rgba(148, 163, 184, 0.24);
+      --scrollbar-thumb-hover: rgba(148, 163, 184, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       DYNAMIC AURORA MESH BACKDROP
+       ========================================================================== */
+    .aurora-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.72;
+      will-change: transform;
+      transition: background 0.6s ease, opacity 0.6s ease;
+    }
+
+    .orb-1 {
+      width: 52vw;
+      height: 52vw;
+      max-width: 760px;
+      max-height: 760px;
+      top: -14%;
+      left: -8%;
+      background: radial-gradient(circle at 35% 35%, rgba(56, 189, 248, 0.55), rgba(59, 130, 246, 0.25) 60%, transparent 75%);
+      animation: driftOrb1 22s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 700px;
+      max-height: 700px;
+      bottom: -16%;
+      right: -6%;
+      background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.42), rgba(14, 165, 233, 0.25) 60%, transparent 75%);
+      animation: driftOrb2 26s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 38vw;
+      height: 38vw;
+      max-width: 540px;
+      max-height: 540px;
+      top: 32%;
+      left: 34%;
+      background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.34), rgba(167, 139, 250, 0.2) 60%, transparent 75%);
+      animation: driftOrb3 19s ease-in-out infinite alternate;
+    }
+
+    html.dark .orb-1 {
+      background: radial-gradient(circle at 35% 35%, rgba(14, 116, 144, 0.45), rgba(29, 78, 216, 0.24) 60%, transparent 75%);
+      opacity: 0.85;
+    }
+
+    html.dark .orb-2 {
+      background: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.4), rgba(13, 148, 136, 0.22) 60%, transparent 75%);
+      opacity: 0.85;
+    }
+
+    html.dark .orb-3 {
+      background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.24), rgba(124, 58, 237, 0.18) 60%, transparent 75%);
+      opacity: 0.75;
+    }
+
+    @keyframes driftOrb1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(4vw, 3vh, 0) scale(1.06); }
+      100% { transform: translate3d(-2vw, 6vh, 0) scale(0.96); }
+    }
+
+    @keyframes driftOrb2 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-5vw, -4vh, 0) scale(1.08); }
+      100% { transform: translate3d(3vw, -2vh, 0) scale(0.95); }
+    }
+
+    @keyframes driftOrb3 {
+      0% { transform: translate3d(0, 0, 0) scale(0.95); }
+      100% { transform: translate3d(-4vw, 4vh, 0) scale(1.08); }
+    }
+
+    /* Subtle tactile noise grain overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       LIQUID GLASS SURFACES & SPECULAR TRACKING
+       ========================================================================== */
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-surface);
+      backdrop-filter: blur(28px) saturate(195%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+    }
+
+    /* Interactive cursor-tracking specular sheen */
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        460px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+        var(--specular-color),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 1;
+    }
+
+    .liquid-glass:hover::before {
+      opacity: 1;
+    }
+
+    .liquid-well {
+      background: var(--glass-well);
+      border: 1px solid var(--glass-border-subtle);
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.35s ease;
+    }
+
+    .liquid-well:focus-within {
+      border-color: rgba(0, 122, 255, 0.55);
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04), 0 0 0 3px rgba(0, 122, 255, 0.14);
+    }
+
+    /* Apple Liquid Glass Pill Buttons */
+    .glass-pill-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      background: var(--glass-surface-elevated);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      color: var(--text-primary);
+      border-radius: 9999px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.25s ease,
+                  background-color 0.25s ease,
+                  border-color 0.25s ease;
+    }
+
+    html.dark .glass-pill-btn {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .glass-pill-btn:hover {
+      transform: translateY(-1.5px) scale(1.02);
+      border-color: rgba(0, 122, 255, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 122, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .glass-pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ==========================================================================
+       HERO CENTER EXECUTE BUTTON (LIQUID GLASS JEWEL)
+       ========================================================================== */
+    .execute-jewel-btn {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(224, 242, 254, 0.65) 48%, rgba(199, 210, 254, 0.72));
+      backdrop-filter: blur(24px) saturate(210%);
+      -webkit-backdrop-filter: blur(24px) saturate(210%);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 14px 34px -6px rgba(0, 122, 255, 0.32),
+        0 4px 12px -2px rgba(15, 23, 42, 0.12),
+        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 8px rgba(0, 122, 255, 0.16);
+      color: #0066dc;
+      cursor: pointer;
+      user-select: none;
+      overflow: hidden;
+      transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.3s ease,
+                  border-color 0.3s ease;
+      animation: jewelBreathe 4s ease-in-out infinite;
+    }
+
+    html.dark .execute-jewel-btn {
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.34), rgba(59, 130, 246, 0.28) 50%, rgba(99, 102, 241, 0.36));
+      border: 1.5px solid rgba(125, 211, 252, 0.48);
+      box-shadow:
+        0 16px 38px -6px rgba(14, 165, 233, 0.42),
+        0 4px 14px -2px rgba(0, 0, 0, 0.55),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+        inset 0 -4px 10px rgba(6, 182, 212, 0.25);
+      color: #7dd3fc;
+    }
+
+    @keyframes jewelBreathe {
+      0%, 100% {
+        box-shadow:
+          0 14px 34px -6px rgba(0, 122, 255, 0.28),
+          0 4px 12px -2px rgba(15, 23, 42, 0.12),
+          inset 0 2px 2px rgba(255, 255, 255, 0.95),
+          inset 0 -3px 8px rgba(0, 122, 255, 0.15);
+      }
+      50% {
+        box-shadow:
+          0 18px 42px -4px rgba(0, 122, 255, 0.42),
+          0 6px 16px -2px rgba(6, 182, 212, 0.2),
+          inset 0 2px 2px rgba(255, 255, 255, 0.98),
+          inset 0 -3px 10px rgba(0, 122, 255, 0.24);
+      }
+    }
+
+    html.dark .execute-jewel-btn {
+      animation: jewelBreatheDark 4s ease-in-out infinite;
+    }
+
+    @keyframes jewelBreatheDark {
+      0%, 100% {
+        box-shadow:
+          0 16px 38px -6px rgba(14, 165, 233, 0.36),
+          0 4px 14px -2px rgba(0, 0, 0, 0.55),
+          inset 0 1.5px 1px rgba(255, 255, 255, 0.35),
+          inset 0 -4px 10px rgba(6, 182, 212, 0.22);
+      }
+      50% {
+        box-shadow:
+          0 20px 46px -4px rgba(34, 211, 238, 0.52),
+          0 6px 18px -2px rgba(99, 102, 241, 0.32),
+          inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+          inset 0 -4px 12px rgba(6, 182, 212, 0.34);
+      }
+    }
+
+    /* Specular sweep shimmer across execute button */
+    .execute-jewel-btn::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -120%;
+      width: 75%;
+      height: 200%;
+      background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.72) 50%,
+        transparent 80%
+      );
+      transform: skewX(-22deg);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .execute-jewel-btn:hover {
+      transform: translateY(-2px) scale(1.06);
+    }
+
+    .execute-jewel-btn:hover::after {
+      left: 145%;
+    }
+
+    .execute-jewel-btn:active {
+      transform: scale(0.93);
+    }
+
+    /* Ripple wave on execute click */
+    .jewel-ripple {
+      position: absolute;
+      inset: -6px;
+      border-radius: inherit;
+      border: 2px solid rgba(0, 122, 255, 0.65);
+      pointer-events: none;
+      animation: rippleOut 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    html.dark .jewel-ripple {
+      border-color: rgba(56, 189, 248, 0.75);
+    }
+
+    @keyframes rippleOut {
+      0% {
+        transform: scale(0.92);
+        opacity: 0.95;
+      }
+      100% {
+        transform: scale(1.48);
+        opacity: 0;
+      }
+    }
+
+    /* Output card flash highlight when formatted */
+    @keyframes outputPulse {
+      0% {
+        box-shadow: var(--glass-shadow), var(--glass-highlight), 0 0 0 0 rgba(0, 122, 255, 0.42);
+      }
+      40% {
+        box-shadow: var(--glass-shadow), var(--glass-highlight), 0 0 0 6px rgba(6, 182, 212, 0.22);
+      }
+      100% {
+        box-shadow: var(--glass-shadow), var(--glass-highlight), 0 0 0 0 rgba(0, 122, 255, 0);
+      }
+    }
+
+    .output-flash {
+      animation: outputPulse 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       CODE EDITOR, GUTTER & SYNTAX HIGHLIGHTING
+       ========================================================================== */
+    .code-font {
+      font-family: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.75px;
+      line-height: 1.58;
+      tab-size: 2;
+      font-variant-ligatures: none;
+    }
+
+    .editor-textarea {
+      resize: none;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      white-space: pre;
+      overflow-wrap: normal;
+      overflow: auto;
+      caret-color: var(--accent-blue);
+    }
+
+    .editor-textarea::placeholder {
+      color: var(--text-muted);
+      opacity: 0.65;
+    }
+
+    .line-gutter {
+      user-select: none;
+      text-align: right;
+      color: var(--gutter-text);
+      border-right: 1px solid var(--gutter-border);
+      overflow: hidden;
+      white-space: pre;
+    }
+
+    /* Custom Apple-style sleek scrollbars */
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: var(--scrollbar-thumb-hover);
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    /* Syntax Highlighting Colors (Light & Dark calibrated) */
+    .tok-kw { color: #0066dc; font-weight: 600; }
+    .tok-str { color: #059669; }
+    .tok-bool { color: #7c3aed; font-weight: 500; }
+    .tok-num { color: #d97706; }
+    .tok-param { color: #db2777; font-weight: 500; }
+    .tok-comment { color: #64748b; font-style: italic; }
+
+    html.dark .tok-kw { color: #38bdf8; font-weight: 600; }
+    html.dark .tok-str { color: #34d399; }
+    html.dark .tok-bool { color: #c084fc; font-weight: 500; }
+    html.dark .tok-num { color: #fbbf24; }
+    html.dark .tok-param { color: #f472b6; font-weight: 500; }
+    html.dark .tok-comment { color: #94a3b8; font-style: italic; }
+
+    /* Toast Notification */
+    .glass-toast {
+      background: var(--glass-surface-elevated);
+      backdrop-filter: blur(24px) saturate(200%);
+      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transform: translateY(16px) scale(0.94);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease;
+    }
+
+    .glass-toast.show {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-sky-500/25 selection:text-sky-900 dark:selection:text-sky-100">
+  <!-- Dynamic Aurora Background -->
+  <div class="aurora-canvas" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Glass Toast -->
+  <div id="toastBanner" role="status" aria-live="polite" class="glass-toast fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full flex items-center gap-2.5 text-sm font-medium">
+    <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span>
+    <span id="toastText">SQL formatted successfully</span>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div class="relative z-10 min-h-screen flex flex-col max-w-[1680px] mx-auto px-3 sm:px-6 py-3 sm:py-5 gap-3.5 sm:gap-4">
+
+    <!-- ========================================================================
+         COMPACT LIQUID GLASS HEADER BAR
+         ======================================================================== -->
+    <header class="liquid-glass rounded-[22px] sm:rounded-[26px] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 z-20">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center bg-gradient-to-br from-sky-400/30 via-blue-500/25 to-indigo-500/30 border border-white/60 dark:border-white/20 shadow-inner">
+          <!-- Custom Inline SVG Liquid Prism Icon -->
+          <svg class="w-5 h-5 text-sky-600 dark:text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7.5L12 13L21 7.5L12 2Z" fill="currentColor" fill-opacity="0.16" />
+            <path d="M3 12.5L12 18L21 12.5" />
+            <path d="M3 17.5L12 23L21 17.5" opacity="0.65" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-semibold tracking-tight leading-none">Liquid SQL Formatter</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-400/30">
+              PostgreSQL CTE
+            </span>
+          </div>
+          <p class="text-xs text-[var(--text-muted)] mt-0.5 hidden sm:block">
+            Tabular <code class="font-mono text-[11px]">VALUES</code> alignment · 62-char column wrapping · 2-space hierarchy
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Controls: Base Indent Segmented Toggle & Shortcut Badge -->
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <!-- Base Indent Segmented Control -->
+        <div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/35 dark:bg-white/[0.06] border border-white/50 dark:border-white/15">
+          <span class="text-[11px] font-medium text-[var(--text-secondary)] hidden sm:inline pl-1">Base Indent</span>
+          <div class="inline-flex rounded-full p-0.5 bg-black/5 dark:bg-black/30" role="group" aria-label="Base Indentation">
+            <button id="indent0Btn" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+              0 Spaces
+            </button>
+            <button id="indent2Btn" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all bg-white dark:bg-slate-800 text-[var(--text-primary)] shadow-sm">
+              2 Spaces
+            </button>
+          </div>
+        </div>
+
+        <!-- Keyboard Shortcut Badge -->
+        <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/35 dark:bg-white/[0.06] border border-white/50 dark:border-white/15 text-[11px] font-mono text-[var(--text-secondary)]" title="Keyboard Shortcut to Format SQL">
+          <kbd class="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[10px] font-semibold">Ctrl / ⌘</kbd>
+          <span>+</span>
+          <kbd class="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[10px] font-semibold">Enter</kbd>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================================
+         MAIN SPLIT STAGE: INPUT SQL  <-- [ EXECUTE BUTTON ] -->  OUTPUT SQL
+         ======================================================================== -->
+    <main class="flex-1 flex flex-col lg:flex-row items-stretch gap-3 sm:gap-4 min-h-[calc(100vh-116px)]">
+
+      <!-- ======================================================================
+           LEFT GLASS CARD: INPUT SQL
+           ====================================================================== -->
+      <section class="liquid-glass rounded-[26px] flex-1 flex flex-col min-w-0 min-h-[340px] lg:min-h-0 overflow-hidden">
+        <!-- Card Top Bar -->
+        <div class="relative z-10 px-4 sm:px-5 py-3 border-b border-[var(--glass-border-subtle)] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400/90 shadow-[0_0_8px_rgba(251,191,36,0.65)] shrink-0"></span>
+            <h2 class="text-sm font-semibold tracking-tight truncate">Raw SQL Input</h2>
+            <span id="inputMetaBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] shrink-0">
+              0 lines · 0 chars
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="pasteInputBtn" type="button" class="glass-pill-btn px-2.5 py-1 text-xs" title="Paste from Clipboard">
+              <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+              </svg>
+              <span>Paste</span>
+            </button>
+            <button id="clearInputBtn" type="button" class="glass-pill-btn px-2.5 py-1 text-xs hover:!border-rose-400/50 hover:text-rose-600 dark:hover:text-rose-400" title="Clear Input">
+              <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              </svg>
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recessed Glass Editor Well -->
+        <div class="relative z-10 flex-1 p-2.5 sm:p-3 flex min-h-0">
+          <div class="liquid-well rounded-[18px] flex-1 flex min-h-0 overflow-hidden">
+            <div id="inputGutter" class="line-gutter code-font py-3.5 px-2.5 select-none shrink-0" aria-hidden="true">1</div>
+            <textarea
+              id="sqlInput"
+              class="editor-textarea code-font custom-scroll flex-1 py-3.5 px-3.5 w-full h-full"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              placeholder="Paste your SQL query here to format..."
+              aria-label="Raw SQL Input"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           CENTER ACTION BRIDGE (BETWEEN INPUT & OUTPUT TEXTBOXES)
+           ====================================================================== -->
+      <div class="relative z-20 flex lg:flex-col items-center justify-center gap-2.5 py-1 lg:py-0 lg:px-1 shrink-0">
+        <!-- Subtle Glass Connector Rail -->
+        <div class="hidden lg:block w-[1.5px] flex-1 max-h-24 bg-gradient-to-b from-transparent via-sky-400/40 to-sky-500/60 rounded-full"></div>
+
+        <!-- Hero Liquid Glass Execute Button -->
+        <button
+          id="formatExecuteBtn"
+          type="button"
+          class="execute-jewel-btn rounded-full px-5 py-3 lg:px-0 lg:py-0 lg:w-[68px] lg:h-[68px] flex items-center justify-center gap-2 group"
+          title="Format SQL (Ctrl / ⌘ + Enter)"
+          aria-label="Format SQL"
+        >
+          <!-- Directional Arrow SVG -->
+          <svg id="executeBtnIcon" class="w-5 h-5 lg:w-6 lg:h-6 transition-transform duration-300 group-hover:scale-110 rotate-90 lg:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+          <span class="text-xs font-semibold tracking-wide lg:hidden">Format SQL</span>
+        </button>
+
+        <!-- Live Execution Telemetry Pill -->
+        <div id="statusTelemetry" class="liquid-glass rounded-full px-2.5 py-1 text-[10.5px] font-mono text-[var(--text-secondary)] flex items-center gap-1.5 whitespace-nowrap shadow-sm">
+          <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span id="statusText">Ready</span>
+        </div>
+
+        <!-- Subtle Glass Connector Rail -->
+        <div class="hidden lg:block w-[1.5px] flex-1 max-h-24 bg-gradient-to-t from-transparent via-sky-400/40 to-sky-500/60 rounded-full"></div>
+      </div>
+
+      <!-- ======================================================================
+           RIGHT GLASS CARD: OUTPUT SQL
+           ====================================================================== -->
+      <section id="outputCard" class="liquid-glass rounded-[26px] flex-1 flex flex-col min-w-0 min-h-[340px] lg:min-h-0 overflow-hidden">
+        <!-- Card Top Bar -->
+        <div class="relative z-10 px-4 sm:px-5 py-3 border-b border-[var(--glass-border-subtle)] flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/90 shadow-[0_0_8px_rgba(52,211,153,0.7)] shrink-0"></span>
+            <h2 class="text-sm font-semibold tracking-tight truncate">Formatted SQL Output</h2>
+            <span id="outputSummaryBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-400/25 shrink-0">
+              0 statements
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <!-- View Mode Toggle (Plain Textarea vs Syntax Highlight) -->
+            <div class="inline-flex rounded-full p-0.5 bg-black/5 dark:bg-white/10 border border-[var(--glass-border-subtle)]" role="group" aria-label="Output View Mode">
+              <button id="viewRawBtn" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all bg-white dark:bg-slate-800 text-[var(--text-primary)] shadow-sm">
+                Plain
+              </button>
+              <button id="viewHighlightBtn" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                Highlighted
+              </button>
+            </div>
+
+            <!-- Copy Button -->
+            <button id="copyOutputBtn" type="button" class="glass-pill-btn px-3 py-1 text-xs" title="Copy Formatted SQL">
+              <svg id="copyIcon" class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg id="checkIcon" class="w-3.5 h-3.5 text-emerald-500 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span id="copyBtnLabel">Copy SQL</span>
+            </button>
+
+            <!-- Download .sql Button -->
+            <button id="downloadOutputBtn" type="button" class="glass-pill-btn px-3 py-1 text-xs" title="Download .sql File">
+              <svg class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span class="hidden sm:inline">Download .sql</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recessed Glass Output Well -->
+        <div class="relative z-10 flex-1 p-2.5 sm:p-3 flex min-h-0">
+          <div class="liquid-well rounded-[18px] flex-1 flex min-h-0 overflow-hidden">
+            <div id="outputGutter" class="line-gutter code-font py-3.5 px-2.5 select-none shrink-0" aria-hidden="true">1</div>
+
+            <!-- Raw Textarea Output -->
+            <textarea
+              id="sqlOutput"
+              readonly
+              class="editor-textarea code-font custom-scroll flex-1 py-3.5 px-3.5 w-full h-full"
+              spellcheck="false"
+              placeholder="Formatted SQL output will appear here..."
+              aria-label="Formatted SQL Output"
+            ></textarea>
+
+            <!-- Syntax Highlighted Pre Output (Hidden by default, toggled via pill) -->
+            <pre
+              id="sqlOutputHighlighted"
+              class="hidden code-font custom-scroll flex-1 py-3.5 px-3.5 m-0 w-full h-full overflow-auto whitespace-pre select-text"
+              aria-label="Highlighted SQL Output"
+            ></pre>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       SQL TOKENIZER, STRUCTURED FORMATTER ENGINE & UI CONTROLLER
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. SQL TOKENIZER (STRING, REGEX, UNICODE, BIND-PARAM & COMMENT SAFE)
+         ======================================================================== */
+      const STRUCTURAL_KEYWORDS = new Set([
+        'WITH', 'RECURSIVE', 'AS', 'MATERIALIZED',
+        'INSERT', 'INTO', 'VALUES', 'RETURNING',
+        'SELECT', 'DISTINCT', 'FROM',
+        'CROSS', 'INNER', 'LEFT', 'RIGHT', 'FULL', 'OUTER', 'JOIN', 'ON', 'USING',
+        'WHERE', 'AND', 'OR', 'NOT', 'IN', 'IS', 'BETWEEN', 'LIKE', 'ILIKE', 'EXISTS',
+        'GROUP', 'BY', 'HAVING', 'ORDER', 'ASC', 'DESC', 'NULLS', 'FIRST', 'LAST',
+        'LIMIT', 'OFFSET', 'FETCH', 'NEXT', 'ROWS', 'ONLY',
+        'UPDATE', 'SET', 'DELETE',
+        'CONFLICT', 'DO', 'NOTHING',
+        'UNION', 'INTERSECT', 'EXCEPT',
+        'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'CAST',
+        'COMMIT', 'BEGIN', 'ROLLBACK', 'TRANSACTION'
+      ]);
+
+      const BOOLEAN_NULL_LITERALS = new Set(['TRUE', 'FALSE', 'NULL']);
+
+      /**
+       * Calculates visual column width (counting CJK/Hangul/Fullwidth glyphs as 2, ASCII as 1).
+       */
+      function getVisualWidth(str) {
+        let width = 0;
+        for (const ch of str) {
+          const code = ch.codePointAt(0);
+          if (
+            (code >= 0x1100 && code <= 0x115f) ||
+            (code >= 0x2e80 && code <= 0xa4cf && code !== 0x303f) ||
+            (code >= 0xac00 && code <= 0xd7a3) ||
+            (code >= 0xf900 && code <= 0xfaff) ||
+            (code >= 0xfe10 && code <= 0xfe19) ||
+            (code >= 0xfe30 && code <= 0xfe6f) ||
+            (code >= 0xff00 && code <= 0xff60) ||
+            (code >= 0xffe0 && code <= 0xffe6)
+          ) {
+            width += 2;
+          } else {
+            width += 1;
+          }
+        }
+        return width;
+      }
+// ... existing code ... -->
+          // 6. PostgreSQL typecast (::) vs Bind parameter (:param_name)
+          if (ch === ':') {
+            if (sql[i + 1] === ':') {
+              tokens.push({ type: 'OPERATOR', value: '::' });
+              i += 2;
+              sawNewlineSinceToken = false;
+              continue;
+            }
+            if (/[a-zA-Z_]/.test(sql[i + 1] || '')) {
+              let start = i;
+              i += 2;
+              while (i < len && /[a-zA-Z0-9_]/.test(sql[i])) {
+                i++;
+              }
+              tokens.push({
+                type: 'PARAM',
+                value: sql.slice(start, i)
+              });
+              sawNewlineSinceToken = false;
+              continue;
+            }
+          }
+
+          // 6b. Positional bind parameter ($1, $2, ...)
+          if (ch === '$' && /\d/.test(sql[i + 1] || '')) {
+            let start = i;
+            i += 2;
+            while (i < len && /\d/.test(sql[i])) {
+              i++;
+            }
+            tokens.push({
+              type: 'PARAM',
+              value: sql.slice(start, i)
+            });
+            sawNewlineSinceToken = false;
+            continue;
+          }
+// ... existing code ... -->
+      /* ========================================================================
+         2. STRUCTURED SQL FORMATTER ENGINE
+         ======================================================================== */
+      class SqlFormatterEngine {
+        constructor(tokens, options = {}) {
+          this.tokens = tokens;
+          this.baseIndent = typeof options.baseIndent === 'number' ? options.baseIndent : 2;
+          this.pos = 0;
+          this.lines = [];
+          this.stats = {
+            cteCount: 0,
+            valuesBlockCount: 0,
+            totalRows: 0,
+            statementCount: 0
+          };
+        }
+// ... existing code ... -->
+        /**
+         * Entry point: formats all statements in the script.
+         */
+        format() {
+          while (!this.isEof()) {
+            this.flushComments(this.baseIndent);
+            if (this.isEof()) break;
+
+            if (this.isPunct(';')) {
+              this.next();
+              continue;
+            }
+
+            this.stats.statementCount++;
+            this.formatStatement(this.baseIndent);
+
+            // Attach semicolon to the final emitted line of the statement if present
+            if (this.isPunct(';')) {
+              this.next();
+              if (this.lines.length > 0) {
+                this.lines[this.lines.length - 1] += ';';
+              }
+            }
+          }
+
+          return {
+            formattedSql: this.lines.join('\n'),
+            stats: this.stats
+          };
+        }
+// ... existing code ... -->
+          this.stats.valuesBlockCount++;
+          this.stats.totalRows += rows.length;
+
+          // Calculate max visual display width of (value + ',') for every column except the last
+          const maxCols = Math.max(...rows.map((r) => r.length));
+          const colWithCommaMaxWidth = new Array(maxCols).fill(0);
+
+          for (let c = 0; c < maxCols - 1; c++) {
+            let maxLen = 0;
+            for (const row of rows) {
+              if (c < row.length - 1) {
+                const visualWidthWithComma = getVisualWidth(row[c] + ',');
+                if (visualWidthWithComma > maxLen) {
+                  maxLen = visualWidthWithComma;
+                }
+              }
+            }
+            colWithCommaMaxWidth[c] = maxLen;
+          }
+
+          // Emit each aligned tuple row with padding immediately after the comma
+          for (let r = 0; r < rows.length; r++) {
+            const row = rows[r];
+            let rowContent = '';
+            for (let c = 0; c < row.length; c++) {
+              if (c < row.length - 1) {
+                const cellWithComma = row[c] + ',';
+                const currentVisualWidth = getVisualWidth(cellWithComma);
+                const padCount = Math.max(1, colWithCommaMaxWidth[c] - currentVisualWidth + 1);
+                rowContent += cellWithComma + ' '.repeat(padCount);
+              } else {
+                rowContent += row[c];
+              }
+            }
+            const trailingComma = r < rows.length - 1 ? ',' : '';
+            this.emit(indent + 2, `(${rowContent})${trailingComma}`);
+          }
+        }
+// ... existing code ... -->
+      /* ========================================================================
+         3. SYNTAX HIGHLIGHTER FOR OUTPUT PREVIEW
+         ======================================================================== */
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function highlightFormattedSql(sql) {
+        if (!sql) return '';
+        // Token-aware single-pass highlighter preserving all whitespace verbatim
+        const pattern = /(--[^\r\n]*)|('(?:''|\\.|[^'])*')|(:[a-zA-Z_][a-zA-Z0-9_]*|\$\d+)|\b(WITH|RECURSIVE|AS|INSERT|INTO|VALUES|RETURNING|SELECT|DISTINCT|FROM|CROSS|INNER|LEFT|RIGHT|FULL|OUTER|JOIN|ON|USING|WHERE|AND|OR|NOT|IN|IS|BETWEEN|LIKE|ILIKE|GROUP|BY|HAVING|ORDER|ASC|DESC|LIMIT|OFFSET|UPDATE|SET|DELETE|COMMIT|BEGIN|ROLLBACK|CASE|WHEN|THEN|ELSE|END|UNION|ALL)\b|\b(true|false|null)\b|\b(\d+(?:\.\d+)?)\b/g;
+// ... existing code ... -->
+      /* ========================================================================
+         4. DOM REFERENCES & INTERACTIVE UI LOGIC
+         ======================================================================== */
+      const sqlInput = document.getElementById('sqlInput');
+      const sqlOutput = document.getElementById('sqlOutput');
+      const sqlOutputHighlighted = document.getElementById('sqlOutputHighlighted');
+      const inputGutter = document.getElementById('inputGutter');
+      const outputGutter = document.getElementById('outputGutter');
+      const inputMetaBadge = document.getElementById('inputMetaBadge');
+      const outputSummaryBadge = document.getElementById('outputSummaryBadge');
+      const formatExecuteBtn = document.getElementById('formatExecuteBtn');
+      const outputCard = document.getElementById('outputCard');
+      const statusText = document.getElementById('statusText');
+      const statusDot = document.getElementById('statusDot');
+      const copyOutputBtn = document.getElementById('copyOutputBtn');
+      const copyBtnLabel = document.getElementById('copyBtnLabel');
+      const copyIcon = document.getElementById('copyIcon');
+      const checkIcon = document.getElementById('checkIcon');
+      const downloadOutputBtn = document.getElementById('downloadOutputBtn');
+      const clearInputBtn = document.getElementById('clearInputBtn');
+      const pasteInputBtn = document.getElementById('pasteInputBtn');
+      const viewRawBtn = document.getElementById('viewRawBtn');
+      const viewHighlightBtn = document.getElementById('viewHighlightBtn');
+      const indent0Btn = document.getElementById('indent0Btn');
+      const indent2Btn = document.getElementById('indent2Btn');
+      const toastBanner = document.getElementById('toastBanner');
+      const toastText = document.getElementById('toastText');
+      const toastDot = document.getElementById('toastDot');
+
+      let toastTimer = null;
+      let currentOutputView = 'raw'; // 'raw' | 'highlight'
+      let baseIndentSpaces = 2; // 0 | 2
+
+      function showToast(message, variant = 'success') {
+        toastText.textContent = message;
+        if (variant === 'error') {
+          toastDot.className = 'w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.8)]';
+        } else if (variant === 'info') {
+          toastDot.className = 'w-2 h-2 rounded-full bg-sky-500 shadow-[0_0_8px_rgba(14,165,233,0.8)]';
+        } else {
+          toastDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]';
+        }
+
+        toastBanner.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('show');
+        }, 2300);
+      }
+
+      function updateLineNumbers(text, gutterEl) {
+        const lineCount = text ? text.split('\n').length : 1;
+        let numbers = '';
+        for (let i = 1; i <= lineCount; i++) {
+          numbers += i + (i < lineCount ? '\n' : '');
+        }
+        gutterEl.textContent = numbers;
+      }
+
+      function updateInputStats() {
+        const val = sqlInput.value;
+        const lines = val ? val.split('\n').length : 0;
+        const chars = val.length;
+        const lineWord = lines === 1 ? 'line' : 'lines';
+        const charWord = chars === 1 ? 'char' : 'chars';
+        inputMetaBadge.textContent = `${lines} ${lineWord} · ${chars.toLocaleString('en-US')} ${charWord}`;
+        updateLineNumbers(val, inputGutter);
+      }
+
+      function setOutputContent(formattedText, stats, elapsedMs) {
+        sqlOutput.value = formattedText;
+        sqlOutputHighlighted.innerHTML = highlightFormattedSql(formattedText);
+        updateLineNumbers(formattedText, outputGutter);
+
+        // Update telemetry & summary pills
+        if (!formattedText) {
+          outputSummaryBadge.textContent = '0 statements';
+          statusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+          statusText.textContent = 'Ready';
+          return;
+        }
+
+        const cteLabel = stats.cteCount === 1 ? '1 CTE' : `${stats.cteCount} CTEs`;
+        const stmtLabel = stats.statementCount === 1 ? '1 statement' : `${stats.statementCount} statements`;
+        const primaryPart = stats.cteCount > 0 ? cteLabel : stmtLabel;
+        const rowWord = stats.totalRows === 1 ? 'row' : 'rows';
+        const valPart = stats.valuesBlockCount > 0 ? ` · ${stats.totalRows} VALUES ${rowWord}` : '';
+        outputSummaryBadge.textContent = `${primaryPart}${valPart}`;
+
+        statusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.8)]';
+        statusText.textContent = `${elapsedMs} ms`;
+      }
+
+      /**
+       * Executes the SQL formatting pipeline with tactile visual feedback.
+       */
+      function executeFormatting(options = { silent: false }) {
+        const rawSql = sqlInput.value;
+        if (!rawSql.trim()) {
+          setOutputContent('', { cteCount: 0, valuesBlockCount: 0, totalRows: 0, statementCount: 0 }, '0.0');
+          if (!options.silent) {
+            showToast('Input SQL is empty', 'info');
+          }
+          return;
+        }
+
+        try {
+          const t0 = performance.now();
+          const tokens = tokenizeSql(rawSql);
+          const engine = new SqlFormatterEngine(tokens, { baseIndent: baseIndentSpaces });
+          const { formattedSql, stats } = engine.format();
+          const t1 = performance.now();
+          const elapsed = Math.max(0.1, t1 - t0).toFixed(1);
+
+          setOutputContent(formattedSql, stats, elapsed);
+
+          if (!options.silent) {
+            // Spawn refractive ripple ring on center button
+            const ripple = document.createElement('span');
+            ripple.className = 'jewel-ripple';
+            formatExecuteBtn.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 680);
+
+            // Pulse output card border
+            outputCard.classList.remove('output-flash');
+            void outputCard.offsetWidth; // trigger reflow
+            outputCard.classList.add('output-flash');
+
+            showToast(`SQL formatted in ${elapsed} ms`, 'success');
+          }
+        } catch (err) {
+          console.error('SQL Formatting error:', err);
+          statusDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+          statusText.textContent = 'Error';
+          showToast('Error formatting SQL', 'error');
+        }
+      }
+
+      /* ========================================================================
+         5. EVENT LISTENERS (SCROLL SYNC, CURSOR SPECULAR, COPY, BASE INDENT)
+         ======================================================================== */
+// ... existing code ... -->
+      // Copy Output SQL (iframe-safe execCommand fallback + Clipboard API)
+      copyOutputBtn.addEventListener('click', async () => {
+        const textToCopy = sqlOutput.value;
+        if (!textToCopy) {
+          showToast('No formatted SQL to copy', 'info');
+          return;
+        }
+
+        let copied = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(textToCopy);
+            copied = true;
+          }
+        } catch (_) {
+          copied = false;
+        }
+
+        if (!copied) {
+          const prevMode = currentOutputView;
+          if (prevMode === 'highlight') setOutputViewMode('raw');
+          sqlOutput.select();
+          sqlOutput.setSelectionRange(0, textToCopy.length);
+          copied = document.execCommand('copy');
+          window.getSelection()?.removeAllRanges();
+          if (prevMode === 'highlight') setOutputViewMode('highlight');
+        }
+
+        if (copied) {
+          copyIcon.classList.add('hidden');
+          checkIcon.classList.remove('hidden');
+          copyBtnLabel.textContent = 'Copied!';
+          showToast('Formatted SQL copied to clipboard', 'success');
+
+          setTimeout(() => {
+            copyIcon.classList.remove('hidden');
+            checkIcon.classList.add('hidden');
+            copyBtnLabel.textContent = 'Copy SQL';
+          }, 1800);
+        } else {
+          showToast('Unable to copy text automatically', 'error');
+        }
+      });
+
+      // Download .sql file
+      downloadOutputBtn.addEventListener('click', () => {
+        const content = sqlOutput.value;
+        if (!content) {
+          showToast('Formatted SQL output is empty', 'info');
+          return;
+        }
+        const blob = new Blob([content], { type: 'application/sql;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'formatted_query.sql';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Downloading formatted_query.sql', 'success');
+      });
+
+      // Clear Input
+      clearInputBtn.addEventListener('click', () => {
+        sqlInput.value = '';
+        updateInputStats();
+        setOutputContent('', { cteCount: 0, valuesBlockCount: 0, totalRows: 0, statementCount: 0 }, '0.0');
+        sqlInput.focus();
+        showToast('Editor cleared', 'info');
+      });
+
+      // Paste from Clipboard
+      pasteInputBtn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const text = await navigator.clipboard.readText();
+            if (text) {
+              sqlInput.value = text;
+              updateInputStats();
+              executeFormatting({ silent: false });
+              return;
+            }
+          }
+          sqlInput.focus();
+          showToast('Press Ctrl / ⌘ + V to paste SQL', 'info');
+        } catch (_) {
+          sqlInput.focus();
+          showToast('Press Ctrl / ⌘ + V to paste SQL', 'info');
+        }
+      });
+
+      // Base Indent Segmented Toggle (0 Spaces / 2 Spaces)
+      function setBaseIndent(spaces) {
+        baseIndentSpaces = spaces;
+        const activeClass = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all bg-white dark:bg-slate-800 text-[var(--text-primary)] shadow-sm';
+        const inactiveClass = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]';
+
+        if (spaces === 0) {
+          indent0Btn.className = activeClass;
+          indent2Btn.className = inactiveClass;
+        } else {
+          indent2Btn.className = activeClass;
+          indent0Btn.className = inactiveClass;
+        }
+
+        if (sqlInput.value.trim()) {
+          executeFormatting({ silent: true });
+        }
+      }
+
+      indent0Btn.addEventListener('click', () => setBaseIndent(0));
+      indent2Btn.addEventListener('click', () => setBaseIndent(2));
+
+      /* ========================================================================
+         6. INITIALIZATION ON PAGE LOAD (EMPTY STATE)
+         ======================================================================== */
+      window.addEventListener('DOMContentLoaded', () => {
+        sqlInput.value = '';
+        sqlOutput.value = '';
+        updateInputStats();
+        updateLineNumbers('', outputGutter);
+      });
+    })();
+  </script>
+</body>
+</html>
