@@ -29,39 +29,37 @@
 
   <style>
     /* ==========================================================================
-       APPLE LIQUID GLASS (iOS 26 / macOS TAHOE INSPIRED) DESIGN SYSTEM
+       APPLE LIQUID GLASS DESIGN TOKENS (LIGHT & DARK MODES)
        ========================================================================== */
     :root {
       --bg-base: #eef4fb;
-      --glass-surface: rgba(255, 255, 255, 0.44);
-      --glass-surface-elevated: rgba(255, 255, 255, 0.62);
-      --glass-well: rgba(255, 255, 255, 0.36);
-      --glass-border: rgba(255, 255, 255, 0.72);
-      --glass-border-subtle: rgba(148, 163, 184, 0.24);
-      --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 0 rgba(255, 255, 255, 0.25);
-      --glass-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.13), 0 4px 18px -4px rgba(15, 23, 42, 0.06);
-      --specular-color: rgba(255, 255, 255, 0.55);
+      --glass-surface: rgba(255, 255, 255, 0.65);
+      --glass-surface-elevated: rgba(255, 255, 255, 0.82);
+      --glass-well: rgba(255, 255, 255, 0.54);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-border-subtle: rgba(148, 163, 184, 0.26);
+      --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 0 rgba(255, 255, 255, 0.35);
+      --glass-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.11), 0 4px 18px -4px rgba(15, 23, 42, 0.05);
+      --specular-color: rgba(255, 255, 255, 0.65);
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
       --gutter-text: #94a3b8;
-      --gutter-border: rgba(148, 163, 184, 0.22);
+      --gutter-border: rgba(148, 163, 184, 0.24);
       --accent-blue: #007aff;
-      --accent-cyan: #06b6d4;
-      --accent-indigo: #5856d6;
       --scrollbar-thumb: rgba(100, 116, 139, 0.28);
-      --scrollbar-thumb-hover: rgba(100, 116, 139, 0.46);
+      --scrollbar-thumb-hover: rgba(100, 116, 139, 0.48);
     }
 
     html.dark {
       --bg-base: #060913;
-      --glass-surface: rgba(20, 26, 42, 0.52);
-      --glass-surface-elevated: rgba(30, 38, 60, 0.68);
-      --glass-well: rgba(10, 14, 24, 0.46);
+      --glass-surface: rgba(19, 25, 42, 0.56);
+      --glass-surface-elevated: rgba(30, 39, 64, 0.74);
+      --glass-well: rgba(9, 13, 24, 0.52);
       --glass-border: rgba(255, 255, 255, 0.16);
       --glass-border-subtle: rgba(255, 255, 255, 0.08);
       --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 0 rgba(255, 255, 255, 0.04);
-      --glass-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.65), 0 6px 24px -4px rgba(0, 0, 0, 0.4);
+      --glass-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.68), 0 6px 24px -4px rgba(0, 0, 0, 0.42);
       --specular-color: rgba(125, 211, 252, 0.14);
       --text-primary: #f1f5f9;
       --text-secondary: #cbd5e1;
@@ -69,8 +67,6 @@
       --gutter-text: #64748b;
       --gutter-border: rgba(255, 255, 255, 0.08);
       --accent-blue: #0a84ff;
-      --accent-cyan: #22d3ee;
-      --accent-indigo: #7c7aff;
       --scrollbar-thumb: rgba(148, 163, 184, 0.24);
       --scrollbar-thumb-hover: rgba(148, 163, 184, 0.42);
     }
@@ -85,12 +81,12 @@
       background-color: var(--bg-base);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
-      transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
       overflow-x: hidden;
     }
 
     /* ==========================================================================
-       DYNAMIC AURORA MESH BACKDROP
+       DECORATIVE AURORA BACKDROP (STRICTLY pointer-events: none; z-index: 0)
        ========================================================================== */
     .aurora-canvas {
       position: fixed;
@@ -103,10 +99,11 @@
     .aurora-orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(85px);
-      opacity: 0.72;
+      filter: blur(88px);
+      opacity: 0.78;
+      pointer-events: none;
       will-change: transform;
-      transition: background 0.6s ease, opacity 0.6s ease;
+      transition: background 0.55s ease, opacity 0.55s ease;
     }
 
     .orb-1 {
@@ -116,7 +113,7 @@
       max-height: 760px;
       top: -14%;
       left: -8%;
-      background: radial-gradient(circle at 35% 35%, rgba(56, 189, 248, 0.55), rgba(59, 130, 246, 0.25) 60%, transparent 75%);
+      background: radial-gradient(circle at 35% 35%, rgba(56, 189, 248, 0.48), rgba(99, 102, 241, 0.2) 60%, transparent 75%);
       animation: driftOrb1 22s ease-in-out infinite alternate;
     }
 
@@ -127,7 +124,7 @@
       max-height: 700px;
       bottom: -16%;
       right: -6%;
-      background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.42), rgba(14, 165, 233, 0.25) 60%, transparent 75%);
+      background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.34), rgba(14, 165, 233, 0.22) 60%, transparent 75%);
       animation: driftOrb2 26s ease-in-out infinite alternate;
     }
 
@@ -138,23 +135,23 @@
       max-height: 540px;
       top: 32%;
       left: 34%;
-      background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.34), rgba(167, 139, 250, 0.2) 60%, transparent 75%);
+      background: radial-gradient(circle at 50% 50%, rgba(45, 212, 191, 0.3), rgba(129, 140, 248, 0.18) 60%, transparent 75%);
       animation: driftOrb3 19s ease-in-out infinite alternate;
     }
 
     html.dark .orb-1 {
-      background: radial-gradient(circle at 35% 35%, rgba(14, 116, 144, 0.45), rgba(29, 78, 216, 0.24) 60%, transparent 75%);
-      opacity: 0.85;
+      background: radial-gradient(circle at 35% 35%, rgba(14, 116, 144, 0.46), rgba(29, 78, 216, 0.25) 60%, transparent 75%);
+      opacity: 0.88;
     }
 
     html.dark .orb-2 {
-      background: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.4), rgba(13, 148, 136, 0.22) 60%, transparent 75%);
-      opacity: 0.85;
+      background: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.42), rgba(13, 148, 136, 0.22) 60%, transparent 75%);
+      opacity: 0.88;
     }
 
     html.dark .orb-3 {
-      background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.24), rgba(124, 58, 237, 0.18) 60%, transparent 75%);
-      opacity: 0.75;
+      background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.25), rgba(124, 58, 237, 0.18) 60%, transparent 75%);
+      opacity: 0.78;
     }
 
     @keyframes driftOrb1 {
@@ -174,36 +171,35 @@
       100% { transform: translate3d(-4vw, 4vh, 0) scale(1.08); }
     }
 
-    /* Subtle tactile noise grain overlay */
     .noise-overlay {
       position: fixed;
       inset: 0;
-      z-index: 1;
+      z-index: 0;
       pointer-events: none;
-      opacity: 0.032;
+      opacity: 0.028;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
     /* ==========================================================================
-       LIQUID GLASS SURFACES & SPECULAR TRACKING
+       LIQUID GLASS SURFACES & NON-BLOCKING SPECULAR OVERLAYS
        ========================================================================== */
     .liquid-glass {
       position: relative;
       background: var(--glass-surface);
-      backdrop-filter: blur(28px) saturate(195%);
-      -webkit-backdrop-filter: blur(28px) saturate(195%);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow), var(--glass-highlight);
       transition: border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
     }
 
-    /* Interactive cursor-tracking specular sheen */
     .liquid-glass::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
+      z-index: 0;
       background: radial-gradient(
         460px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
         var(--specular-color),
@@ -211,7 +207,6 @@
       );
       opacity: 0;
       transition: opacity 0.35s ease;
-      z-index: 1;
     }
 
     .liquid-glass:hover::before {
@@ -219,6 +214,8 @@
     }
 
     .liquid-well {
+      position: relative;
+      z-index: 15;
       background: var(--glass-well);
       border: 1px solid var(--glass-border-subtle);
       box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04);
@@ -227,40 +224,50 @@
 
     .liquid-well:focus-within {
       border-color: rgba(0, 122, 255, 0.55);
-      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04), 0 0 0 3px rgba(0, 122, 255, 0.14);
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04), 0 0 0 3px rgba(0, 122, 255, 0.15);
+    }
+
+    /* Interactive Controls Layer Guarantee */
+    .interactive-control {
+      position: relative;
+      z-index: 20;
+      pointer-events: auto;
+      cursor: pointer;
     }
 
     /* Apple Liquid Glass Pill Buttons */
     .glass-pill-btn {
       position: relative;
+      z-index: 20;
+      pointer-events: auto;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.42rem;
+      gap: 0.4rem;
       background: var(--glass-surface-elevated);
       backdrop-filter: blur(18px) saturate(180%);
       -webkit-backdrop-filter: blur(18px) saturate(180%);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.72);
       color: var(--text-primary);
       border-radius: 9999px;
       font-weight: 500;
-      cursor: pointer;
       user-select: none;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
                   box-shadow 0.25s ease,
                   background-color 0.25s ease,
                   border-color 0.25s ease;
     }
 
     html.dark .glass-pill-btn {
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
     .glass-pill-btn:hover {
-      transform: translateY(-1.5px) scale(1.02);
-      border-color: rgba(0, 122, 255, 0.45);
-      box-shadow: 0 6px 18px rgba(0, 122, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transform: translateY(-1px) scale(1.02);
+      border-color: rgba(0, 122, 255, 0.48);
+      box-shadow: 0 6px 18px rgba(0, 122, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .glass-pill-btn:active {
@@ -268,79 +275,41 @@
     }
 
     /* ==========================================================================
-       HERO CENTER EXECUTE BUTTON (LIQUID GLASS JEWEL)
+       CENTER EXECUTE BUTTON (TACTILE LIQUID GLASS JEWEL)
        ========================================================================== */
     .execute-jewel-btn {
       position: relative;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(224, 242, 254, 0.65) 48%, rgba(199, 210, 254, 0.72));
+      z-index: 25;
+      pointer-events: auto;
+      cursor: pointer;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(224, 242, 254, 0.78) 48%, rgba(199, 210, 254, 0.82));
       backdrop-filter: blur(24px) saturate(210%);
       -webkit-backdrop-filter: blur(24px) saturate(210%);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
       box-shadow:
-        0 14px 34px -6px rgba(0, 122, 255, 0.32),
-        0 4px 12px -2px rgba(15, 23, 42, 0.12),
-        inset 0 2px 2px rgba(255, 255, 255, 0.95),
-        inset 0 -3px 8px rgba(0, 122, 255, 0.16);
+        0 14px 34px -6px rgba(0, 122, 255, 0.3),
+        0 4px 12px -2px rgba(15, 23, 42, 0.1),
+        inset 0 2px 2px rgba(255, 255, 255, 0.98),
+        inset 0 -3px 8px rgba(0, 122, 255, 0.14);
       color: #0066dc;
-      cursor: pointer;
       user-select: none;
       overflow: hidden;
-      transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
                   box-shadow 0.3s ease,
                   border-color 0.3s ease;
-      animation: jewelBreathe 4s ease-in-out infinite;
     }
 
     html.dark .execute-jewel-btn {
-      background: linear-gradient(145deg, rgba(14, 165, 233, 0.34), rgba(59, 130, 246, 0.28) 50%, rgba(99, 102, 241, 0.36));
-      border: 1.5px solid rgba(125, 211, 252, 0.48);
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.36), rgba(59, 130, 246, 0.3) 50%, rgba(99, 102, 241, 0.38));
+      border: 1.5px solid rgba(125, 211, 252, 0.5);
       box-shadow:
         0 16px 38px -6px rgba(14, 165, 233, 0.42),
         0 4px 14px -2px rgba(0, 0, 0, 0.55),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.4),
         inset 0 -4px 10px rgba(6, 182, 212, 0.25);
       color: #7dd3fc;
     }
 
-    @keyframes jewelBreathe {
-      0%, 100% {
-        box-shadow:
-          0 14px 34px -6px rgba(0, 122, 255, 0.28),
-          0 4px 12px -2px rgba(15, 23, 42, 0.12),
-          inset 0 2px 2px rgba(255, 255, 255, 0.95),
-          inset 0 -3px 8px rgba(0, 122, 255, 0.15);
-      }
-      50% {
-        box-shadow:
-          0 18px 42px -4px rgba(0, 122, 255, 0.42),
-          0 6px 16px -2px rgba(6, 182, 212, 0.2),
-          inset 0 2px 2px rgba(255, 255, 255, 0.98),
-          inset 0 -3px 10px rgba(0, 122, 255, 0.24);
-      }
-    }
-
-    html.dark .execute-jewel-btn {
-      animation: jewelBreatheDark 4s ease-in-out infinite;
-    }
-
-    @keyframes jewelBreatheDark {
-      0%, 100% {
-        box-shadow:
-          0 16px 38px -6px rgba(14, 165, 233, 0.36),
-          0 4px 14px -2px rgba(0, 0, 0, 0.55),
-          inset 0 1.5px 1px rgba(255, 255, 255, 0.35),
-          inset 0 -4px 10px rgba(6, 182, 212, 0.22);
-      }
-      50% {
-        box-shadow:
-          0 20px 46px -4px rgba(34, 211, 238, 0.52),
-          0 6px 18px -2px rgba(99, 102, 241, 0.32),
-          inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
-          inset 0 -4px 12px rgba(6, 182, 212, 0.34);
-      }
-    }
-
-    /* Specular sweep shimmer across execute button */
     .execute-jewel-btn::after {
       content: "";
       position: absolute;
@@ -348,6 +317,8 @@
       left: -120%;
       width: 75%;
       height: 200%;
+      pointer-events: none;
+      z-index: 0;
       background: linear-gradient(
         105deg,
         transparent 20%,
@@ -356,11 +327,15 @@
       );
       transform: skewX(-22deg);
       transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
     }
 
     .execute-jewel-btn:hover {
-      transform: translateY(-2px) scale(1.06);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow:
+        0 18px 42px -4px rgba(0, 122, 255, 0.42),
+        0 6px 16px -2px rgba(6, 182, 212, 0.22),
+        inset 0 2px 2px rgba(255, 255, 255, 0.98),
+        inset 0 -3px 10px rgba(0, 122, 255, 0.24);
     }
 
     .execute-jewel-btn:hover::after {
@@ -368,16 +343,16 @@
     }
 
     .execute-jewel-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.94);
     }
 
-    /* Ripple wave on execute click */
     .jewel-ripple {
       position: absolute;
-      inset: -6px;
+      inset: -4px;
       border-radius: inherit;
       border: 2px solid rgba(0, 122, 255, 0.65);
       pointer-events: none;
+      z-index: 0;
       animation: rippleOut 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
@@ -386,27 +361,14 @@
     }
 
     @keyframes rippleOut {
-      0% {
-        transform: scale(0.92);
-        opacity: 0.95;
-      }
-      100% {
-        transform: scale(1.48);
-        opacity: 0;
-      }
+      0% { transform: scale(0.92); opacity: 0.95; }
+      100% { transform: scale(1.42); opacity: 0; }
     }
 
-    /* Output card flash highlight when formatted */
     @keyframes outputPulse {
-      0% {
-        box-shadow: var(--glass-shadow), var(--glass-highlight), 0 0 0 0 rgba(0, 122, 255, 0.42);
-      }
-      40% {
-        box-shadow: var(--glass-shadow), var(--glass-highlight), 0 0 0 6px rgba(6, 182, 212, 0.22);
-      }
-      100% {
-        box-shadow: var(--glass-shadow), var(--glass-highlight), 0 0 0 0 rgba(0, 122, 255, 0);
-      }
+      0% { box-shadow: var(--glass-shadow), var(--glass-highlight), 0 0 0 0 rgba(0, 122, 255, 0.42); }
+      40% { box-shadow: var(--glass-shadow), var(--glass-highlight), 0 0 0 6px rgba(6, 182, 212, 0.22); }
+      100% { box-shadow: var(--glass-shadow), var(--glass-highlight), 0 0 0 0 rgba(0, 122, 255, 0); }
     }
 
     .output-flash {
@@ -425,6 +387,10 @@
     }
 
     .editor-textarea {
+      position: relative;
+      z-index: 20;
+      pointer-events: auto;
+      cursor: text;
       resize: none;
       border: none;
       outline: none;
@@ -443,6 +409,7 @@
 
     .line-gutter {
       user-select: none;
+      pointer-events: none;
       text-align: right;
       color: var(--gutter-text);
       border-right: 1px solid var(--gutter-border);
@@ -450,7 +417,6 @@
       white-space: pre;
     }
 
-    /* Custom Apple-style sleek scrollbars */
     .custom-scroll::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -473,7 +439,6 @@
       background-clip: content-box;
     }
 
-    /* Syntax Highlighting Colors (Light & Dark calibrated) */
     .tok-kw { color: #0066dc; font-weight: 600; }
     .tok-str { color: #059669; }
     .tok-bool { color: #7c3aed; font-weight: 500; }
@@ -495,21 +460,22 @@
       -webkit-backdrop-filter: blur(24px) saturate(200%);
       border: 1px solid var(--glass-border);
       box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-      transform: translateY(16px) scale(0.94);
+      transform: translate(-50%, 16px) scale(0.94);
       opacity: 0;
       pointer-events: none;
+      z-index: 50;
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease;
     }
 
     .glass-toast.show {
-      transform: translateY(0) scale(1);
+      transform: translate(-50%, 0) scale(1);
       opacity: 1;
     }
   </style>
 </head>
 
 <body class="antialiased selection:bg-sky-500/25 selection:text-sky-900 dark:selection:text-sky-100">
-  <!-- Dynamic Aurora Background -->
+  <!-- Decorative Aurora Background (pointer-events: none) -->
   <div class="aurora-canvas" aria-hidden="true">
     <div class="aurora-orb orb-1"></div>
     <div class="aurora-orb orb-2"></div>
@@ -518,22 +484,21 @@
   <div class="noise-overlay" aria-hidden="true"></div>
 
   <!-- Floating Glass Toast -->
-  <div id="toastBanner" role="status" aria-live="polite" class="glass-toast fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full flex items-center gap-2.5 text-sm font-medium">
+  <div id="toastBanner" role="status" aria-live="polite" class="glass-toast fixed bottom-6 left-1/2 px-4 py-2.5 rounded-full flex items-center gap-2.5 text-sm font-medium">
     <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span>
-    <span id="toastText">SQL formatted successfully</span>
+    <span id="toastText">SQL formatted</span>
   </div>
 
   <!-- Main Application Shell -->
   <div class="relative z-10 min-h-screen flex flex-col max-w-[1680px] mx-auto px-3 sm:px-6 py-3 sm:py-5 gap-3.5 sm:gap-4">
 
     <!-- ========================================================================
-         COMPACT LIQUID GLASS HEADER BAR
+         HEADER BAR: BRAND + BASE INDENT TOGGLE + LIGHT/DARK THEME TOGGLE
          ======================================================================== -->
     <header class="liquid-glass rounded-[22px] sm:rounded-[26px] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 z-20">
       <!-- Brand Identity -->
-      <div class="flex items-center gap-3">
+      <div class="relative z-20 flex items-center gap-3">
         <div class="w-10 h-10 rounded-2xl flex items-center justify-center bg-gradient-to-br from-sky-400/30 via-blue-500/25 to-indigo-500/30 border border-white/60 dark:border-white/20 shadow-inner">
-          <!-- Custom Inline SVG Liquid Prism Icon -->
           <svg class="w-5 h-5 text-sky-600 dark:text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2L3 7.5L12 13L21 7.5L12 2Z" fill="currentColor" fill-opacity="0.16" />
             <path d="M3 12.5L12 18L21 12.5" />
@@ -553,58 +518,77 @@
         </div>
       </div>
 
-      <!-- Header Controls: Base Indent Segmented Toggle & Shortcut Badge -->
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <!-- Base Indent Segmented Control -->
-        <div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/35 dark:bg-white/[0.06] border border-white/50 dark:border-white/15">
+      <!-- Header Controls -->
+      <div class="relative z-20 flex items-center gap-2.5 flex-wrap">
+        <!-- Base Indent Segmented Toggle (2 Spaces default / 0 Spaces) -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/45 dark:bg-white/[0.06] border border-white/60 dark:border-white/15">
           <span class="text-[11px] font-medium text-[var(--text-secondary)] hidden sm:inline pl-1">Base Indent</span>
           <div class="inline-flex rounded-full p-0.5 bg-black/5 dark:bg-black/30" role="group" aria-label="Base Indentation">
-            <button id="indent0Btn" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
-              0 Spaces
-            </button>
-            <button id="indent2Btn" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all bg-white dark:bg-slate-800 text-[var(--text-primary)] shadow-sm">
+            <button id="indent2Btn" type="button" class="interactive-control px-2.5 py-1 rounded-full text-[11px] font-medium transition-all bg-white dark:bg-slate-800 text-[var(--text-primary)] shadow-sm">
               2 Spaces
+            </button>
+            <button id="indent0Btn" type="button" class="interactive-control px-2.5 py-1 rounded-full text-[11px] font-medium transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+              0 Spaces
             </button>
           </div>
         </div>
 
+        <!-- Light / Dark Theme Segmented Switcher -->
+        <div class="inline-flex items-center rounded-full p-1 bg-white/45 dark:bg-white/[0.06] border border-white/60 dark:border-white/15" role="group" aria-label="Color Theme">
+          <button id="lightThemeBtn" type="button" class="interactive-control inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]" title="Switch to Light Mode">
+            <svg class="w-3.5 h-3.5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <span>Light</span>
+          </button>
+          <button id="darkThemeBtn" type="button" class="interactive-control inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium transition-all bg-white dark:bg-slate-800 text-[var(--text-primary)] shadow-sm" title="Switch to Dark Mode">
+            <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
+
         <!-- Keyboard Shortcut Badge -->
-        <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/35 dark:bg-white/[0.06] border border-white/50 dark:border-white/15 text-[11px] font-mono text-[var(--text-secondary)]" title="Keyboard Shortcut to Format SQL">
-          <kbd class="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[10px] font-semibold">Ctrl / ⌘</kbd>
-          <span>+</span>
-          <kbd class="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[10px] font-semibold">Enter</kbd>
+        <div class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/45 dark:bg-white/[0.06] border border-white/60 dark:border-white/15 text-[11px] font-mono text-[var(--text-secondary)]">
+          <kbd class="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-[10px] font-semibold">Ctrl+Enter</kbd>
         </div>
       </div>
     </header>
 
     <!-- ========================================================================
-         MAIN SPLIT STAGE: INPUT SQL  <-- [ EXECUTE BUTTON ] -->  OUTPUT SQL
+         MAIN WORKSPACE: INPUT SQL  <-- [ FORMAT BUTTON ] -->  FORMATTED SQL
          ======================================================================== -->
-    <main class="flex-1 flex flex-col lg:flex-row items-stretch gap-3 sm:gap-4 min-h-[calc(100vh-116px)]">
+    <main class="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-stretch gap-3 sm:gap-4 flex-1 min-h-[calc(100vh-118px)]">
 
       <!-- ======================================================================
-           LEFT GLASS CARD: INPUT SQL
+           LEFT GLASS PANEL: INPUT SQL
            ====================================================================== -->
-      <section class="liquid-glass rounded-[26px] flex-1 flex flex-col min-w-0 min-h-[340px] lg:min-h-0 overflow-hidden">
-        <!-- Card Top Bar -->
-        <div class="relative z-10 px-4 sm:px-5 py-3 border-b border-[var(--glass-border-subtle)] flex items-center justify-between gap-2">
+      <section class="liquid-glass rounded-[26px] flex flex-col min-w-0 min-h-[340px] lg:min-h-0 overflow-hidden">
+        <!-- Panel Header -->
+        <div class="relative z-20 px-4 sm:px-5 py-3 border-b border-[var(--glass-border-subtle)] flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-400/90 shadow-[0_0_8px_rgba(251,191,36,0.65)] shrink-0"></span>
-            <h2 class="text-sm font-semibold tracking-tight truncate">Raw SQL Input</h2>
-            <span id="inputMetaBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-black/5 dark:bg-white/10 text-[var(--text-secondary)] shrink-0">
-              0 lines · 0 chars
-            </span>
+            <h2 class="text-sm font-semibold tracking-tight truncate">Input SQL</h2>
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
-            <button id="pasteInputBtn" type="button" class="glass-pill-btn px-2.5 py-1 text-xs" title="Paste from Clipboard">
+            <button id="pasteInputBtn" type="button" class="glass-pill-btn px-3 py-1 text-xs" title="Paste SQL from Clipboard">
               <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
                 <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
               </svg>
               <span>Paste</span>
             </button>
-            <button id="clearInputBtn" type="button" class="glass-pill-btn px-2.5 py-1 text-xs hover:!border-rose-400/50 hover:text-rose-600 dark:hover:text-rose-400" title="Clear Input">
+            <button id="clearInputBtn" type="button" class="glass-pill-btn px-3 py-1 text-xs hover:!border-rose-400/50 hover:text-rose-600 dark:hover:text-rose-400" title="Clear Input SQL">
               <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="3 6 5 6 21 6" />
                 <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
@@ -614,10 +598,10 @@
           </div>
         </div>
 
-        <!-- Recessed Glass Editor Well -->
-        <div class="relative z-10 flex-1 p-2.5 sm:p-3 flex min-h-0">
+        <!-- Editor Well -->
+        <div class="relative z-20 flex-1 p-2.5 sm:p-3 flex min-h-0">
           <div class="liquid-well rounded-[18px] flex-1 flex min-h-0 overflow-hidden">
-            <div id="inputGutter" class="line-gutter code-font py-3.5 px-2.5 select-none shrink-0" aria-hidden="true">1</div>
+            <div id="inputGutter" class="line-gutter code-font py-3.5 px-2.5 shrink-0" aria-hidden="true">1</div>
             <textarea
               id="sqlInput"
               class="editor-textarea code-font custom-scroll flex-1 py-3.5 px-3.5 w-full h-full"
@@ -625,68 +609,60 @@
               autocomplete="off"
               autocorrect="off"
               autocapitalize="off"
-              placeholder="Paste your SQL query here to format..."
-              aria-label="Raw SQL Input"
+              placeholder="Paste raw SQL here..."
+              aria-label="Input SQL"
             ></textarea>
           </div>
+        </div>
+
+        <!-- Panel Footer -->
+        <div class="relative z-20 px-4 sm:px-5 py-2 border-t border-[var(--glass-border-subtle)] flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
+          <span id="inputMetaFooter">0 lines · 0 chars</span>
+          <span>UTF-8</span>
         </div>
       </section>
 
       <!-- ======================================================================
-           CENTER ACTION BRIDGE (BETWEEN INPUT & OUTPUT TEXTBOXES)
+           CENTER ACTION COLUMN: EXECUTE BUTTON
            ====================================================================== -->
       <div class="relative z-20 flex lg:flex-col items-center justify-center gap-2.5 py-1 lg:py-0 lg:px-1 shrink-0">
-        <!-- Subtle Glass Connector Rail -->
-        <div class="hidden lg:block w-[1.5px] flex-1 max-h-24 bg-gradient-to-b from-transparent via-sky-400/40 to-sky-500/60 rounded-full"></div>
+        <div class="hidden lg:block w-[1.5px] flex-1 max-h-24 bg-gradient-to-b from-transparent via-sky-400/40 to-sky-500/60 rounded-full pointer-events-none"></div>
 
-        <!-- Hero Liquid Glass Execute Button -->
         <button
           id="formatExecuteBtn"
           type="button"
-          class="execute-jewel-btn rounded-full px-5 py-3 lg:px-0 lg:py-0 lg:w-[68px] lg:h-[68px] flex items-center justify-center gap-2 group"
-          title="Format SQL (Ctrl / ⌘ + Enter)"
+          class="execute-jewel-btn rounded-full px-6 py-3 lg:px-4 lg:py-5 flex lg:flex-col items-center justify-center gap-1.5 group"
+          title="Format SQL (Ctrl+Enter)"
           aria-label="Format SQL"
         >
-          <!-- Directional Arrow SVG -->
-          <svg id="executeBtnIcon" class="w-5 h-5 lg:w-6 lg:h-6 transition-transform duration-300 group-hover:scale-110 rotate-90 lg:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14" />
-            <path d="m13 6 6 6-6 6" />
+          <svg class="w-5 h-5 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.68-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
           </svg>
-          <span class="text-xs font-semibold tracking-wide lg:hidden">Format SQL</span>
+          <span class="text-xs font-semibold tracking-wide">Format</span>
         </button>
 
-        <!-- Live Execution Telemetry Pill -->
-        <div id="statusTelemetry" class="liquid-glass rounded-full px-2.5 py-1 text-[10.5px] font-mono text-[var(--text-secondary)] flex items-center gap-1.5 whitespace-nowrap shadow-sm">
-          <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          <span id="statusText">Ready</span>
-        </div>
-
-        <!-- Subtle Glass Connector Rail -->
-        <div class="hidden lg:block w-[1.5px] flex-1 max-h-24 bg-gradient-to-t from-transparent via-sky-400/40 to-sky-500/60 rounded-full"></div>
+        <div class="hidden lg:block w-[1.5px] flex-1 max-h-24 bg-gradient-to-t from-transparent via-sky-400/40 to-sky-500/60 rounded-full pointer-events-none"></div>
       </div>
 
       <!-- ======================================================================
-           RIGHT GLASS CARD: OUTPUT SQL
+           RIGHT GLASS PANEL: FORMATTED SQL
            ====================================================================== -->
-      <section id="outputCard" class="liquid-glass rounded-[26px] flex-1 flex flex-col min-w-0 min-h-[340px] lg:min-h-0 overflow-hidden">
-        <!-- Card Top Bar -->
-        <div class="relative z-10 px-4 sm:px-5 py-3 border-b border-[var(--glass-border-subtle)] flex items-center justify-between gap-2 flex-wrap">
+      <section id="outputCard" class="liquid-glass rounded-[26px] flex flex-col min-w-0 min-h-[340px] lg:min-h-0 overflow-hidden">
+        <!-- Panel Header -->
+        <div class="relative z-20 px-4 sm:px-5 py-3 border-b border-[var(--glass-border-subtle)] flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/90 shadow-[0_0_8px_rgba(52,211,153,0.7)] shrink-0"></span>
-            <h2 class="text-sm font-semibold tracking-tight truncate">Formatted SQL Output</h2>
-            <span id="outputSummaryBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-400/25 shrink-0">
-              0 statements
-            </span>
+            <h2 class="text-sm font-semibold tracking-tight truncate">Formatted SQL</h2>
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
-            <!-- View Mode Toggle (Plain Textarea vs Syntax Highlight) -->
+            <!-- View Mode Toggle -->
             <div class="inline-flex rounded-full p-0.5 bg-black/5 dark:bg-white/10 border border-[var(--glass-border-subtle)]" role="group" aria-label="Output View Mode">
-              <button id="viewRawBtn" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all bg-white dark:bg-slate-800 text-[var(--text-primary)] shadow-sm">
+              <button id="viewRawBtn" type="button" class="interactive-control px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all bg-white dark:bg-slate-800 text-[var(--text-primary)] shadow-sm">
                 Plain
               </button>
-              <button id="viewHighlightBtn" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
-                Highlighted
+              <button id="viewHighlightBtn" type="button" class="interactive-control px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                Highlight
               </button>
             </div>
 
@@ -699,43 +675,50 @@
               <svg id="checkIcon" class="w-3.5 h-3.5 text-emerald-500 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
-              <span id="copyBtnLabel">Copy SQL</span>
+              <span id="copyBtnLabel">Copy</span>
             </button>
 
             <!-- Download .sql Button -->
-            <button id="downloadOutputBtn" type="button" class="glass-pill-btn px-3 py-1 text-xs" title="Download .sql File">
+            <button id="downloadOutputBtn" type="button" class="glass-pill-btn px-3 py-1 text-xs" title="Download formatted .sql file">
               <svg class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              <span class="hidden sm:inline">Download .sql</span>
+              <span>Download .sql</span>
             </button>
           </div>
         </div>
 
-        <!-- Recessed Glass Output Well -->
-        <div class="relative z-10 flex-1 p-2.5 sm:p-3 flex min-h-0">
+        <!-- Output Well -->
+        <div class="relative z-20 flex-1 p-2.5 sm:p-3 flex min-h-0">
           <div class="liquid-well rounded-[18px] flex-1 flex min-h-0 overflow-hidden">
-            <div id="outputGutter" class="line-gutter code-font py-3.5 px-2.5 select-none shrink-0" aria-hidden="true">1</div>
+            <div id="outputGutter" class="line-gutter code-font py-3.5 px-2.5 shrink-0" aria-hidden="true">1</div>
 
-            <!-- Raw Textarea Output -->
             <textarea
               id="sqlOutput"
               readonly
               class="editor-textarea code-font custom-scroll flex-1 py-3.5 px-3.5 w-full h-full"
               spellcheck="false"
-              placeholder="Formatted SQL output will appear here..."
-              aria-label="Formatted SQL Output"
+              placeholder="Formatted SQL will appear here..."
+              aria-label="Formatted SQL"
             ></textarea>
 
-            <!-- Syntax Highlighted Pre Output (Hidden by default, toggled via pill) -->
             <pre
               id="sqlOutputHighlighted"
-              class="hidden code-font custom-scroll flex-1 py-3.5 px-3.5 m-0 w-full h-full overflow-auto whitespace-pre select-text"
-              aria-label="Highlighted SQL Output"
+              class="hidden relative z-20 pointer-events-auto code-font custom-scroll flex-1 py-3.5 px-3.5 m-0 w-full h-full overflow-auto whitespace-pre select-text"
+              aria-label="Highlighted Formatted SQL"
             ></pre>
           </div>
+        </div>
+
+        <!-- Panel Footer -->
+        <div class="relative z-20 px-4 sm:px-5 py-2 border-t border-[var(--glass-border-subtle)] flex items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-muted)]">
+          <span id="outputMetaFooter">0 lines · 0 chars</span>
+          <span id="statusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-400/25">
+            <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span id="statusText">Ready</span>
+          </span>
         </div>
       </section>
 
@@ -750,7 +733,7 @@
       'use strict';
 
       /* ========================================================================
-         1. SQL TOKENIZER (STRING, REGEX, UNICODE, BIND-PARAM & COMMENT SAFE)
+         1. LEXICAL TOKENIZER
          ======================================================================== */
       const STRUCTURAL_KEYWORDS = new Set([
         'WITH', 'RECURSIVE', 'AS', 'MATERIALIZED',
@@ -770,7 +753,7 @@
       const BOOLEAN_NULL_LITERALS = new Set(['TRUE', 'FALSE', 'NULL']);
 
       /**
-       * Calculates visual column width (counting CJK/Hangul/Fullwidth glyphs as 2, ASCII as 1).
+       * Calculates visual column width (CJK/Hangul/Fullwidth glyphs = 2, ASCII = 1).
        */
       function getVisualWidth(str) {
         let width = 0;
@@ -793,8 +776,112 @@
         }
         return width;
       }
-// ... existing code ... -->
-          // 6. PostgreSQL typecast (::) vs Bind parameter (:param_name)
+
+      /**
+       * Tokenizes raw SQL while preserving strings, regexes, Unicode text,
+       * bind parameters, and comments verbatim.
+       */
+      function tokenizeSql(sql) {
+        const tokens = [];
+        let i = 0;
+        const len = sql.length;
+        let sawNewlineSinceToken = true;
+
+        while (i < len) {
+          const ch = sql[i];
+
+          // 1. Whitespace
+          if (/\s/.test(ch)) {
+            if (ch === '\n') sawNewlineSinceToken = true;
+            i++;
+            continue;
+          }
+
+          // 2. Single-line comment (-- ...)
+          if (ch === '-' && sql[i + 1] === '-') {
+            let start = i;
+            i += 2;
+            while (i < len && sql[i] !== '\n' && sql[i] !== '\r') {
+              i++;
+            }
+            tokens.push({
+              type: 'LINE_COMMENT',
+              value: sql.slice(start, i),
+              ownLine: sawNewlineSinceToken
+            });
+            sawNewlineSinceToken = false;
+            continue;
+          }
+
+          // 3. Block comment (/* ... */)
+          if (ch === '/' && sql[i + 1] === '*') {
+            let start = i;
+            i += 2;
+            while (i < len && !(sql[i] === '*' && sql[i + 1] === '/')) {
+              i++;
+            }
+            if (i < len) i += 2;
+            tokens.push({
+              type: 'BLOCK_COMMENT',
+              value: sql.slice(start, i),
+              ownLine: sawNewlineSinceToken
+            });
+            sawNewlineSinceToken = false;
+            continue;
+          }
+
+          // 4. Single-quoted string literal ('...' with '' or backslash escapes)
+          if (ch === "'") {
+            let start = i;
+            i++;
+            while (i < len) {
+              if (sql[i] === '\\' && i + 1 < len) {
+                i += 2;
+                continue;
+              }
+              if (sql[i] === "'") {
+                if (sql[i + 1] === "'") {
+                  i += 2;
+                  continue;
+                }
+                i++;
+                break;
+              }
+              i++;
+            }
+            tokens.push({
+              type: 'STRING',
+              value: sql.slice(start, i)
+            });
+            sawNewlineSinceToken = false;
+            continue;
+          }
+
+          // 5. Double-quoted identifier ("...")
+          if (ch === '"') {
+            let start = i;
+            i++;
+            while (i < len) {
+              if (sql[i] === '"') {
+                if (sql[i + 1] === '"') {
+                  i += 2;
+                  continue;
+                }
+                i++;
+                break;
+              }
+              i++;
+            }
+            tokens.push({
+              type: 'IDENT',
+              value: sql.slice(start, i),
+              quoted: true
+            });
+            sawNewlineSinceToken = false;
+            continue;
+          }
+
+          // 6. PostgreSQL cast (::) vs Bind parameter (:param_name)
           if (ch === ':') {
             if (sql[i + 1] === ':') {
               tokens.push({ type: 'OPERATOR', value: '::' });
@@ -817,7 +904,7 @@
             }
           }
 
-          // 6b. Positional bind parameter ($1, $2, ...)
+          // 6b. Positional parameter ($1, $2, ...)
           if (ch === '$' && /\d/.test(sql[i + 1] || '')) {
             let start = i;
             i += 2;
@@ -831,7 +918,89 @@
             sawNewlineSinceToken = false;
             continue;
           }
-// ... existing code ... -->
+
+          // 7. Numeric literal
+          if (/\d/.test(ch)) {
+            let start = i;
+            i++;
+            while (i < len && /[\d._]/.test(sql[i])) {
+              i++;
+            }
+            tokens.push({
+              type: 'NUMBER',
+              value: sql.slice(start, i)
+            });
+            sawNewlineSinceToken = false;
+            continue;
+          }
+
+          // 8. Word / Keyword / Identifier
+          if (/[a-zA-Z_]/.test(ch)) {
+            let start = i;
+            i++;
+            while (i < len && /[a-zA-Z0-9_$]/.test(sql[i])) {
+              i++;
+            }
+            const rawWord = sql.slice(start, i);
+            const upperWord = rawWord.toUpperCase();
+            const prevTok = tokens[tokens.length - 1];
+            const isAfterDot = prevTok && prevTok.type === 'PUNCT' && prevTok.value === '.';
+
+            if (!isAfterDot && BOOLEAN_NULL_LITERALS.has(upperWord)) {
+              tokens.push({
+                type: 'LITERAL',
+                value: rawWord.toLowerCase(),
+                upper: upperWord
+              });
+            } else if (!isAfterDot && STRUCTURAL_KEYWORDS.has(upperWord)) {
+              tokens.push({
+                type: 'KEYWORD',
+                value: upperWord,
+                raw: rawWord,
+                upper: upperWord
+              });
+            } else {
+              tokens.push({
+                type: 'IDENT',
+                value: rawWord,
+                upper: upperWord
+              });
+            }
+            sawNewlineSinceToken = false;
+            continue;
+          }
+
+          // 9. Punctuation
+          if ('(),;.[]'.includes(ch)) {
+            tokens.push({
+              type: 'PUNCT',
+              value: ch
+            });
+            i++;
+            sawNewlineSinceToken = false;
+            continue;
+          }
+
+          // 10. Multi-character & single-character operators
+          const twoChar = sql.slice(i, i + 2);
+          if (['<>', '!=', '<=', '>=', '||', '->', '->>', '#>', '#>>', '@>', '<@', '&&'].includes(twoChar)) {
+            tokens.push({ type: 'OPERATOR', value: twoChar });
+            i += 2;
+            sawNewlineSinceToken = false;
+            continue;
+          }
+
+          tokens.push({
+            type: 'OPERATOR',
+            value: ch
+          });
+          i++;
+          sawNewlineSinceToken = false;
+        }
+
+        return tokens;
+      }
+
       /* ========================================================================
          2. STRUCTURED SQL FORMATTER ENGINE
          ======================================================================== */
@@ -848,10 +1017,49 @@
             statementCount: 0
           };
         }
-// ... existing code ... -->
-        /**
-         * Entry point: formats all statements in the script.
-         */
+
+        peek(offset = 0) {
+          return this.tokens[this.pos + offset] || null;
+        }
+
+        next() {
+          return this.tokens[this.pos++] || null;
+        }
+
+        isEof() {
+          return this.pos >= this.tokens.length;
+        }
+
+        isComment(tok) {
+          return tok && (tok.type === 'LINE_COMMENT' || tok.type === 'BLOCK_COMMENT');
+        }
+
+        isKeyword(upperVal, offset = 0) {
+          const tok = this.peek(offset);
+          return tok && (tok.type === 'KEYWORD' || tok.type === 'IDENT') && tok.upper === upperVal;
+        }
+
+        isPunct(ch, offset = 0) {
+          const tok = this.peek(offset);
+          return tok && tok.type === 'PUNCT' && tok.value === ch;
+        }
+
+        emit(indentSpaces, text) {
+          const pad = ' '.repeat(Math.max(0, indentSpaces));
+          this.lines.push(pad + text);
+        }
+
+        flushComments(indentSpaces) {
+          while (!this.isEof() && this.isComment(this.peek())) {
+            const c = this.next();
+            if (!c.ownLine && this.lines.length > 0) {
+              this.lines[this.lines.length - 1] += ' ' + c.value;
+            } else {
+              this.emit(indentSpaces, c.value);
+            }
+          }
+        }
+
         format() {
           while (!this.isEof()) {
             this.flushComments(this.baseIndent);
@@ -865,7 +1073,6 @@
             this.stats.statementCount++;
             this.formatStatement(this.baseIndent);
 
-            // Attach semicolon to the final emitted line of the statement if present
             if (this.isPunct(';')) {
               this.next();
               if (this.lines.length > 0) {
@@ -879,11 +1086,236 @@
             stats: this.stats
           };
         }
-// ... existing code ... -->
+
+        formatStatement(indent) {
+          this.flushComments(indent);
+          if (this.isEof()) return;
+
+          if (this.isKeyword('WITH')) {
+            this.formatWithStatement(indent);
+            return;
+          }
+
+          if (this.isKeyword('COMMIT') || this.isKeyword('BEGIN') || this.isKeyword('ROLLBACK')) {
+            const kw = this.next().value;
+            if (this.isKeyword('TRANSACTION')) {
+              this.next();
+              this.emit(indent, `${kw} TRANSACTION`);
+            } else {
+              this.emit(indent, kw);
+            }
+            return;
+          }
+
+          this.formatQuery(indent);
+        }
+
+        formatWithStatement(indent) {
+          this.next(); // consume WITH
+          if (this.isKeyword('RECURSIVE')) {
+            this.next();
+            this.emit(indent, 'WITH RECURSIVE');
+          } else {
+            this.emit(indent, 'WITH');
+          }
+
+          const cteIndent = indent + 2;
+          const cteBodyIndent = indent + 4;
+
+          while (!this.isEof()) {
+            this.flushComments(cteIndent);
+            if (this.isEof()) break;
+
+            // Stop CTE loop if we reached the main query (INSERT / SELECT / UPDATE / DELETE)
+            if (
+              (this.isKeyword('INSERT') || this.isKeyword('SELECT') || this.isKeyword('UPDATE') || this.isKeyword('DELETE')) &&
+              !this.isKeyword('AS', 1)
+            ) {
+              break;
+            }
+
+            const cteNameTok = this.next();
+            if (!cteNameTok) break;
+            const cteName = cteNameTok.value;
+
+            let optionalCols = '';
+            if (this.isPunct('(')) {
+              const colTokens = this.readBalancedParens();
+              const cols = this.splitTopLevelCommas(colTokens).map((t) => this.renderInlineTokens(t, { preserveCase: true }));
+              optionalCols = ` (${cols.join(', ')})`;
+            }
+
+            this.flushComments(cteIndent);
+            if (this.isKeyword('AS')) {
+              this.next();
+            }
+
+            let matModifier = '';
+            if (this.isKeyword('NOT') && this.isKeyword('MATERIALIZED', 1)) {
+              this.next();
+              this.next();
+              matModifier = ' NOT MATERIALIZED';
+            } else if (this.isKeyword('MATERIALIZED')) {
+              this.next();
+              matModifier = ' MATERIALIZED';
+            }
+
+            if (this.isPunct('(')) {
+              this.next(); // consume '('
+              this.emit(cteIndent, `${cteName}${optionalCols} AS${matModifier} (`);
+              this.stats.cteCount++;
+
+              this.formatQuery(cteBodyIndent);
+
+              this.flushComments(cteBodyIndent);
+              if (this.isPunct(')')) {
+                this.next();
+              }
+
+              if (this.isPunct(',')) {
+                this.next();
+                this.emit(cteIndent, '),');
+              } else {
+                this.emit(cteIndent, ')');
+                break;
+              }
+            } else {
+              break;
+            }
+          }
+
+          // Main query after CTE definitions
+          this.flushComments(indent);
+          if (!this.isEof() && !this.isPunct(';')) {
+            this.formatQuery(indent);
+          }
+        }
+
+        formatQuery(indent) {
+          this.flushComments(indent);
+          if (this.isEof() || this.isPunct(')') || this.isPunct(';')) return;
+
+          if (this.isKeyword('INSERT')) {
+            this.formatInsert(indent);
+            return;
+          }
+
+          if (this.isKeyword('SELECT')) {
+            this.formatSelect(indent);
+            return;
+          }
+
+          if (this.isKeyword('VALUES')) {
+            this.formatValuesClause(indent);
+            return;
+          }
+
+          if (this.isKeyword('UPDATE')) {
+            this.formatUpdate(indent);
+            return;
+          }
+
+          if (this.isKeyword('DELETE')) {
+            this.formatDelete(indent);
+            return;
+          }
+
+          // Fallback single clause
+          const fallbackTokens = [];
+          while (!this.isEof() && !this.isPunct(')') && !this.isPunct(';')) {
+            fallbackTokens.push(this.next());
+          }
+          if (fallbackTokens.length > 0) {
+            this.emit(indent, this.renderInlineTokens(fallbackTokens));
+          }
+        }
+
+        formatInsert(indent) {
+          this.next(); // INSERT
+          if (this.isKeyword('INTO')) {
+            this.next();
+          }
+
+          // Table name (e.g., public.remittance_partner)
+          const tableParts = [];
+          while (!this.isEof() && !this.isPunct('(') && !this.isKeyword('VALUES') && !this.isKeyword('SELECT') && !this.isKeyword('DEFAULT')) {
+            const t = this.next();
+            if (this.isComment(t)) continue;
+            tableParts.push(t);
+          }
+          const tableName = this.renderInlineTokens(tableParts, { preserveCase: true });
+
+          // Optional column list
+          if (this.isPunct('(')) {
+            const colTokens = this.readBalancedParens();
+            const cols = this.splitTopLevelCommas(colTokens).map((group) =>
+              this.renderInlineTokens(group, { preserveCase: true })
+            );
+
+            this.emit(indent, `INSERT INTO ${tableName} (`);
+            this.emitWrappedList(cols, indent + 2, 56);
+            this.emit(indent, ')');
+          } else {
+            this.emit(indent, `INSERT INTO ${tableName}`);
+          }
+
+          this.flushComments(indent);
+
+          if (this.isKeyword('VALUES')) {
+            this.formatValuesClause(indent);
+          } else if (this.isKeyword('SELECT')) {
+            this.formatSelect(indent);
+          } else if (this.isKeyword('DEFAULT') && this.isKeyword('VALUES', 1)) {
+            this.next();
+            this.next();
+            this.emit(indent, 'DEFAULT VALUES');
+          }
+
+          this.flushComments(indent);
+
+          if (this.isKeyword('ON') && this.isKeyword('CONFLICT', 1)) {
+            const conflictTokens = [];
+            while (!this.isEof() && !this.isKeyword('RETURNING') && !this.isPunct(')') && !this.isPunct(';')) {
+              conflictTokens.push(this.next());
+            }
+            this.emit(indent, this.renderInlineTokens(conflictTokens));
+          }
+
+          this.flushComments(indent);
+
+          if (this.isKeyword('RETURNING')) {
+            this.formatReturning(indent);
+          }
+        }
+
+        formatValuesClause(indent) {
+          this.next(); // consume VALUES
+          this.emit(indent, 'VALUES');
+
+          const rows = [];
+
+          while (!this.isEof()) {
+            this.flushComments(indent + 2);
+            if (!this.isPunct('(')) break;
+
+            const tupleTokens = this.readBalancedParens();
+            const cellGroups = this.splitTopLevelCommas(tupleTokens);
+            const renderedCells = cellGroups.map((group) => this.renderInlineTokens(group));
+            rows.push(renderedCells);
+
+            if (this.isPunct(',')) {
+              this.next();
+            } else {
+              break;
+            }
+          }
+
+          if (rows.length === 0) return;
+
           this.stats.valuesBlockCount++;
           this.stats.totalRows += rows.length;
 
-          // Calculate max visual display width of (value + ',') for every column except the last
+          // Measure visual width of (cell + ',') per column across all rows
           const maxCols = Math.max(...rows.map((r) => r.length));
           const colWithCommaMaxWidth = new Array(maxCols).fill(0);
 
@@ -891,24 +1323,21 @@
             let maxLen = 0;
             for (const row of rows) {
               if (c < row.length - 1) {
-                const visualWidthWithComma = getVisualWidth(row[c] + ',');
-                if (visualWidthWithComma > maxLen) {
-                  maxLen = visualWidthWithComma;
-                }
+                const w = getVisualWidth(row[c] + ',');
+                if (w > maxLen) maxLen = w;
               }
             }
             colWithCommaMaxWidth[c] = maxLen;
           }
 
-          // Emit each aligned tuple row with padding immediately after the comma
           for (let r = 0; r < rows.length; r++) {
             const row = rows[r];
             let rowContent = '';
             for (let c = 0; c < row.length; c++) {
               if (c < row.length - 1) {
                 const cellWithComma = row[c] + ',';
-                const currentVisualWidth = getVisualWidth(cellWithComma);
-                const padCount = Math.max(1, colWithCommaMaxWidth[c] - currentVisualWidth + 1);
+                const currentW = getVisualWidth(cellWithComma);
+                const padCount = Math.max(1, colWithCommaMaxWidth[c] - currentW + 1);
                 rowContent += cellWithComma + ' '.repeat(padCount);
               } else {
                 rowContent += row[c];
@@ -918,7 +1347,410 @@
             this.emit(indent + 2, `(${rowContent})${trailingComma}`);
           }
         }
-// ... existing code ... -->
+
+        formatSelect(indent) {
+          this.next(); // consume SELECT
+          let headerKw = 'SELECT';
+          if (this.isKeyword('DISTINCT')) {
+            this.next();
+            headerKw = 'SELECT DISTINCT';
+          }
+          this.emit(indent, headerKw);
+
+          // Collect projection items until FROM / WHERE / GROUP / ORDER / LIMIT / RETURNING / ) / ;
+          const projTokens = [];
+          let depth = 0;
+          while (!this.isEof()) {
+            const tok = this.peek();
+            if (depth === 0) {
+              if (
+                this.isPunct(')') ||
+                this.isPunct(';') ||
+                this.isKeyword('FROM') ||
+                this.isKeyword('WHERE') ||
+                this.isKeyword('GROUP') ||
+                this.isKeyword('HAVING') ||
+                this.isKeyword('ORDER') ||
+                this.isKeyword('LIMIT') ||
+                this.isKeyword('OFFSET') ||
+                this.isKeyword('RETURNING') ||
+                this.isKeyword('UNION') ||
+                this.isKeyword('INTERSECT') ||
+                this.isKeyword('EXCEPT')
+              ) {
+                break;
+              }
+            }
+            if (tok.type === 'PUNCT' && tok.value === '(') depth++;
+            if (tok.type === 'PUNCT' && tok.value === ')') depth--;
+            projTokens.push(this.next());
+          }
+
+          const projItems = this.splitTopLevelCommas(projTokens).map((group) =>
+            this.renderInlineTokens(group)
+          );
+          if (projItems.length > 0) {
+            this.emitWrappedList(projItems, indent + 2, 56);
+          }
+
+          this.flushComments(indent);
+
+          if (this.isKeyword('FROM')) {
+            this.formatFromOrJoin(indent, 'FROM');
+          }
+
+          while (!this.isEof()) {
+            this.flushComments(indent);
+            if (this.isKeyword('CROSS') && this.isKeyword('JOIN', 1)) {
+              this.next();
+              this.formatFromOrJoin(indent, 'CROSS JOIN');
+            } else if (this.isKeyword('INNER') && this.isKeyword('JOIN', 1)) {
+              this.next();
+              this.formatFromOrJoin(indent, 'INNER JOIN');
+            } else if (this.isKeyword('LEFT') && this.isKeyword('OUTER', 1) && this.isKeyword('JOIN', 2)) {
+              this.next();
+              this.next();
+              this.formatFromOrJoin(indent, 'LEFT OUTER JOIN');
+            } else if (this.isKeyword('LEFT') && this.isKeyword('JOIN', 1)) {
+              this.next();
+              this.formatFromOrJoin(indent, 'LEFT JOIN');
+            } else if (this.isKeyword('RIGHT') && this.isKeyword('OUTER', 1) && this.isKeyword('JOIN', 2)) {
+              this.next();
+              this.next();
+              this.formatFromOrJoin(indent, 'RIGHT OUTER JOIN');
+            } else if (this.isKeyword('RIGHT') && this.isKeyword('JOIN', 1)) {
+              this.next();
+              this.formatFromOrJoin(indent, 'RIGHT JOIN');
+            } else if (this.isKeyword('FULL') && this.isKeyword('OUTER', 1) && this.isKeyword('JOIN', 2)) {
+              this.next();
+              this.next();
+              this.formatFromOrJoin(indent, 'FULL OUTER JOIN');
+            } else if (this.isKeyword('FULL') && this.isKeyword('JOIN', 1)) {
+              this.next();
+              this.formatFromOrJoin(indent, 'FULL JOIN');
+            } else if (this.isKeyword('JOIN')) {
+              this.formatFromOrJoin(indent, 'JOIN');
+            } else {
+              break;
+            }
+          }
+
+          this.flushComments(indent);
+          if (this.isKeyword('WHERE')) {
+            this.formatWhereClause(indent);
+          }
+
+          this.flushComments(indent);
+          if (this.isKeyword('GROUP') && this.isKeyword('BY', 1)) {
+            this.next();
+            this.next();
+            const grpTokens = this.readClauseTokens(['HAVING', 'ORDER', 'LIMIT', 'OFFSET', 'RETURNING', 'UNION', 'INTERSECT', 'EXCEPT']);
+            this.emit(indent, `GROUP BY ${this.renderInlineTokens(grpTokens)}`);
+          }
+
+          this.flushComments(indent);
+          if (this.isKeyword('HAVING')) {
+            this.next();
+            const havTokens = this.readClauseTokens(['ORDER', 'LIMIT', 'OFFSET', 'RETURNING', 'UNION', 'INTERSECT', 'EXCEPT']);
+            this.emit(indent, `HAVING ${this.renderInlineTokens(havTokens)}`);
+          }
+
+          this.flushComments(indent);
+          if (this.isKeyword('ORDER') && this.isKeyword('BY', 1)) {
+            this.next();
+            this.next();
+            const ordTokens = this.readClauseTokens(['LIMIT', 'OFFSET', 'RETURNING', 'UNION', 'INTERSECT', 'EXCEPT']);
+            this.emit(indent, `ORDER BY ${this.renderInlineTokens(ordTokens)}`);
+          }
+
+          this.flushComments(indent);
+          if (this.isKeyword('LIMIT')) {
+            this.next();
+            const limTokens = this.readClauseTokens(['OFFSET', 'RETURNING', 'UNION', 'INTERSECT', 'EXCEPT']);
+            this.emit(indent, `LIMIT ${this.renderInlineTokens(limTokens)}`);
+          }
+
+          this.flushComments(indent);
+          if (this.isKeyword('OFFSET')) {
+            this.next();
+            const offTokens = this.readClauseTokens(['RETURNING', 'UNION', 'INTERSECT', 'EXCEPT']);
+            this.emit(indent, `OFFSET ${this.renderInlineTokens(offTokens)}`);
+          }
+
+          this.flushComments(indent);
+          if (this.isKeyword('RETURNING')) {
+            this.formatReturning(indent);
+          }
+        }
+
+        formatFromOrJoin(indent, keywordLabel) {
+          this.next(); // consume FROM or JOIN
+
+          if (this.isPunct('(')) {
+            this.next(); // consume '('
+            this.emit(indent, `${keywordLabel} (`);
+
+            this.flushComments(indent + 2);
+            if (this.isKeyword('VALUES')) {
+              this.formatValuesClause(indent + 2);
+            } else {
+              this.formatQuery(indent + 2);
+            }
+
+            this.flushComments(indent + 2);
+            if (this.isPunct(')')) {
+              this.next();
+            }
+
+            // Alias & optional column aliases: AS v (col1, col2, ...)
+            const aliasParts = [];
+            if (this.isKeyword('AS')) {
+              aliasParts.push(this.next().value);
+            }
+            if (!this.isEof() && !this.isPunct(')') && !this.isPunct(';') && !this.isClauseStart()) {
+              const aliasName = this.next();
+              if (aliasName) aliasParts.push(aliasName.value);
+
+              if (this.isPunct('(')) {
+                const aliasColTokens = this.readBalancedParens();
+                const aliasCols = this.splitTopLevelCommas(aliasColTokens).map((g) =>
+                  this.renderInlineTokens(g, { preserveCase: true })
+                );
+                aliasParts.push(`(${aliasCols.join(', ')})`);
+              }
+            }
+
+            const suffix = aliasParts.length > 0 ? ' ' + aliasParts.join(' ') : '';
+            this.emit(indent, `)${suffix}`);
+
+            if (keywordLabel.includes('JOIN') && this.isKeyword('ON')) {
+              this.next();
+              const onTokens = this.readClauseTokens(['CROSS', 'INNER', 'LEFT', 'RIGHT', 'FULL', 'JOIN', 'WHERE', 'GROUP', 'HAVING', 'ORDER', 'LIMIT', 'OFFSET', 'RETURNING']);
+              this.emit(indent + 2, `ON ${this.renderInlineTokens(onTokens)}`);
+            }
+            return;
+          }
+
+          // Standard table reference (e.g., FROM target_partner tp)
+          const refTokens = this.readClauseTokens([
+            'CROSS', 'INNER', 'LEFT', 'RIGHT', 'FULL', 'JOIN',
+            'WHERE', 'GROUP', 'HAVING', 'ORDER', 'LIMIT', 'OFFSET',
+            'RETURNING', 'UNION', 'INTERSECT', 'EXCEPT', 'ON', 'USING'
+          ]);
+          this.emit(indent, `${keywordLabel} ${this.renderInlineTokens(refTokens)}`);
+
+          if (keywordLabel.includes('JOIN') && this.isKeyword('ON')) {
+            this.next();
+            const onTokens = this.readClauseTokens([
+              'CROSS', 'INNER', 'LEFT', 'RIGHT', 'FULL', 'JOIN',
+              'WHERE', 'GROUP', 'HAVING', 'ORDER', 'LIMIT', 'OFFSET',
+              'RETURNING', 'UNION', 'INTERSECT', 'EXCEPT'
+            ]);
+            this.emit(indent + 2, `ON ${this.renderInlineTokens(onTokens)}`);
+          }
+        }
+
+        formatWhereClause(indent) {
+          this.next(); // WHERE
+          const whereTokens = this.readClauseTokens(['GROUP', 'HAVING', 'ORDER', 'LIMIT', 'OFFSET', 'RETURNING', 'UNION', 'INTERSECT', 'EXCEPT']);
+          this.emit(indent, `WHERE ${this.renderInlineTokens(whereTokens)}`);
+        }
+
+        formatReturning(indent) {
+          this.next(); // RETURNING
+          const retTokens = this.readClauseTokens(['UNION', 'INTERSECT', 'EXCEPT']);
+          const items = this.splitTopLevelCommas(retTokens).map((g) =>
+            this.renderInlineTokens(g, { preserveCase: true })
+          );
+          const singleLine = `RETURNING ${items.join(', ')}`;
+          if (singleLine.length <= 68 || items.length <= 3) {
+            this.emit(indent, singleLine);
+          } else {
+            this.emit(indent, 'RETURNING');
+            this.emitWrappedList(items, indent + 2, 56);
+          }
+        }
+
+        formatUpdate(indent) {
+          this.next(); // UPDATE
+          const targetTokens = this.readClauseTokens(['SET']);
+          this.emit(indent, `UPDATE ${this.renderInlineTokens(targetTokens, { preserveCase: true })}`);
+          if (this.isKeyword('SET')) {
+            this.next();
+            const setTokens = this.readClauseTokens(['FROM', 'WHERE', 'RETURNING']);
+            const assignments = this.splitTopLevelCommas(setTokens).map((g) => this.renderInlineTokens(g));
+            this.emit(indent, 'SET');
+            this.emitWrappedList(assignments, indent + 2, 56);
+          }
+          if (this.isKeyword('WHERE')) {
+            this.formatWhereClause(indent);
+          }
+          if (this.isKeyword('RETURNING')) {
+            this.formatReturning(indent);
+          }
+        }
+
+        formatDelete(indent) {
+          this.next(); // DELETE
+          if (this.isKeyword('FROM')) this.next();
+          const targetTokens = this.readClauseTokens(['USING', 'WHERE', 'RETURNING']);
+          this.emit(indent, `DELETE FROM ${this.renderInlineTokens(targetTokens, { preserveCase: true })}`);
+          if (this.isKeyword('WHERE')) {
+            this.formatWhereClause(indent);
+          }
+          if (this.isKeyword('RETURNING')) {
+            this.formatReturning(indent);
+          }
+        }
+
+        isClauseStart() {
+          const kws = [
+            'FROM', 'CROSS', 'INNER', 'LEFT', 'RIGHT', 'FULL', 'JOIN',
+            'ON', 'USING', 'WHERE', 'GROUP', 'HAVING', 'ORDER',
+            'LIMIT', 'OFFSET', 'RETURNING', 'UNION', 'INTERSECT', 'EXCEPT'
+          ];
+          return kws.some((k) => this.isKeyword(k));
+        }
+
+        readClauseTokens(stopKeywords) {
+          const stopSet = new Set(stopKeywords);
+          const collected = [];
+          let depth = 0;
+
+          while (!this.isEof()) {
+            const tok = this.peek();
+            if (depth === 0) {
+              if (this.isPunct(')') || this.isPunct(';')) break;
+              if ((tok.type === 'KEYWORD' || tok.type === 'IDENT') && stopSet.has(tok.upper)) {
+                break;
+              }
+            }
+            if (tok.type === 'PUNCT' && tok.value === '(') depth++;
+            if (tok.type === 'PUNCT' && tok.value === ')') depth--;
+            collected.push(this.next());
+          }
+          return collected;
+        }
+
+        readBalancedParens() {
+          const inner = [];
+          if (!this.isPunct('(')) return inner;
+          this.next(); // consume '('
+          let depth = 1;
+          while (!this.isEof() && depth > 0) {
+            const tok = this.next();
+            if (tok.type === 'PUNCT' && tok.value === '(') {
+              depth++;
+              inner.push(tok);
+            } else if (tok.type === 'PUNCT' && tok.value === ')') {
+              depth--;
+              if (depth > 0) inner.push(tok);
+            } else {
+              inner.push(tok);
+            }
+          }
+          return inner;
+        }
+
+        splitTopLevelCommas(tokens) {
+          const groups = [];
+          let current = [];
+          let depth = 0;
+
+          for (const tok of tokens) {
+            if (this.isComment(tok)) continue;
+            if (tok.type === 'PUNCT' && tok.value === '(') depth++;
+            if (tok.type === 'PUNCT' && tok.value === ')') depth--;
+
+            if (depth === 0 && tok.type === 'PUNCT' && tok.value === ',') {
+              groups.push(current);
+              current = [];
+            } else {
+              current.push(tok);
+            }
+          }
+          if (current.length > 0) {
+            groups.push(current);
+          }
+          return groups;
+        }
+
+        renderInlineTokens(tokens, opts = {}) {
+          const filtered = tokens.filter((t) => !this.isComment(t));
+          if (filtered.length === 0) return '';
+
+          let out = '';
+          for (let i = 0; i < filtered.length; i++) {
+            const tok = filtered[i];
+            const prev = filtered[i - 1] || null;
+
+            let text = tok.value;
+            if (opts.preserveCase && tok.raw) {
+              text = tok.raw;
+            }
+
+            if (i === 0) {
+              out += text;
+              continue;
+            }
+
+            const noSpaceBefore =
+              (tok.type === 'PUNCT' && (tok.value === ',' || tok.value === ';' || tok.value === ')' || tok.value === ']' || tok.value === '.')) ||
+              (tok.type === 'OPERATOR' && tok.value === '::');
+
+            const noSpaceAfterPrev =
+              (prev.type === 'PUNCT' && (prev.value === '(' || prev.value === '[' || prev.value === '.')) ||
+              (prev.type === 'OPERATOR' && prev.value === '::');
+
+            // Function call: ident followed immediately by '(' (unless keyword like AS, IN, AND, OR, VALUES)
+            const isFuncCallParen =
+              tok.type === 'PUNCT' &&
+              tok.value === '(' &&
+              prev.type === 'IDENT';
+
+            // Unary +/- after '(', ',', or operator
+            const prevPrev = filtered[i - 2] || null;
+            const isUnaryAfterSign =
+              prev.type === 'OPERATOR' &&
+              (prev.value === '-' || prev.value === '+') &&
+              (!prevPrev || (prevPrev.type === 'PUNCT' && (prevPrev.value === '(' || prevPrev.value === ',')) || prevPrev.type === 'OPERATOR');
+
+            if (noSpaceBefore || noSpaceAfterPrev || isFuncCallParen || isUnaryAfterSign) {
+              out += text;
+            } else {
+              out += ' ' + text;
+            }
+          }
+          return out.trim();
+        }
+
+        emitWrappedList(items, indentSpaces, maxLineLength = 56) {
+          if (items.length === 0) return;
+
+          let currentLine = '';
+          for (let i = 0; i < items.length; i++) {
+            const isLast = i === items.length - 1;
+            const segment = items[i] + (isLast ? '' : ',');
+
+            if (!currentLine) {
+              currentLine = segment;
+            } else {
+              const candidate = currentLine + ' ' + segment;
+              if (getVisualWidth(candidate) <= maxLineLength) {
+                currentLine = candidate;
+              } else {
+                this.emit(indentSpaces, currentLine);
+                currentLine = segment;
+              }
+            }
+          }
+
+          if (currentLine) {
+            this.emit(indentSpaces, currentLine);
+          }
+        }
+      }
+
       /* ========================================================================
          3. SYNTAX HIGHLIGHTER FOR OUTPUT PREVIEW
          ======================================================================== */
@@ -931,19 +1763,55 @@
 
       function highlightFormattedSql(sql) {
         if (!sql) return '';
-        // Token-aware single-pass highlighter preserving all whitespace verbatim
         const pattern = /(--[^\r\n]*)|('(?:''|\\.|[^'])*')|(:[a-zA-Z_][a-zA-Z0-9_]*|\$\d+)|\b(WITH|RECURSIVE|AS|INSERT|INTO|VALUES|RETURNING|SELECT|DISTINCT|FROM|CROSS|INNER|LEFT|RIGHT|FULL|OUTER|JOIN|ON|USING|WHERE|AND|OR|NOT|IN|IS|BETWEEN|LIKE|ILIKE|GROUP|BY|HAVING|ORDER|ASC|DESC|LIMIT|OFFSET|UPDATE|SET|DELETE|COMMIT|BEGIN|ROLLBACK|CASE|WHEN|THEN|ELSE|END|UNION|ALL)\b|\b(true|false|null)\b|\b(\d+(?:\.\d+)?)\b/g;
-// ... existing code ... -->
+
+        let result = '';
+        let lastIndex = 0;
+        let match;
+
+        while ((match = pattern.exec(sql)) !== null) {
+          if (match.index > lastIndex) {
+            result += escapeHtml(sql.slice(lastIndex, match.index));
+          }
+
+          const [full, comment, strLit, param, kw, boolLit, numLit] = match;
+          if (comment !== undefined) {
+            result += `<span class="tok-comment">${escapeHtml(comment)}</span>`;
+          } else if (strLit !== undefined) {
+            result += `<span class="tok-str">${escapeHtml(strLit)}</span>`;
+          } else if (param !== undefined) {
+            result += `<span class="tok-param">${escapeHtml(param)}</span>`;
+          } else if (kw !== undefined) {
+            result += `<span class="tok-kw">${escapeHtml(kw)}</span>`;
+          } else if (boolLit !== undefined) {
+            result += `<span class="tok-bool">${escapeHtml(boolLit)}</span>`;
+          } else if (numLit !== undefined) {
+            result += `<span class="tok-num">${escapeHtml(numLit)}</span>`;
+          } else {
+            result += escapeHtml(full);
+          }
+
+          lastIndex = pattern.lastIndex;
+        }
+
+        if (lastIndex < sql.length) {
+          result += escapeHtml(sql.slice(lastIndex));
+        }
+
+        return result;
+      }
+
       /* ========================================================================
-         4. DOM REFERENCES & INTERACTIVE UI LOGIC
+         4. DOM REFERENCES & INTERACTIVE CONTROLLERS
          ======================================================================== */
+      const htmlEl = document.documentElement;
       const sqlInput = document.getElementById('sqlInput');
       const sqlOutput = document.getElementById('sqlOutput');
       const sqlOutputHighlighted = document.getElementById('sqlOutputHighlighted');
       const inputGutter = document.getElementById('inputGutter');
       const outputGutter = document.getElementById('outputGutter');
-      const inputMetaBadge = document.getElementById('inputMetaBadge');
-      const outputSummaryBadge = document.getElementById('outputSummaryBadge');
+      const inputMetaFooter = document.getElementById('inputMetaFooter');
+      const outputMetaFooter = document.getElementById('outputMetaFooter');
       const formatExecuteBtn = document.getElementById('formatExecuteBtn');
       const outputCard = document.getElementById('outputCard');
       const statusText = document.getElementById('statusText');
@@ -957,15 +1825,17 @@
       const pasteInputBtn = document.getElementById('pasteInputBtn');
       const viewRawBtn = document.getElementById('viewRawBtn');
       const viewHighlightBtn = document.getElementById('viewHighlightBtn');
-      const indent0Btn = document.getElementById('indent0Btn');
       const indent2Btn = document.getElementById('indent2Btn');
+      const indent0Btn = document.getElementById('indent0Btn');
+      const lightThemeBtn = document.getElementById('lightThemeBtn');
+      const darkThemeBtn = document.getElementById('darkThemeBtn');
       const toastBanner = document.getElementById('toastBanner');
       const toastText = document.getElementById('toastText');
       const toastDot = document.getElementById('toastDot');
 
       let toastTimer = null;
-      let currentOutputView = 'raw'; // 'raw' | 'highlight'
-      let baseIndentSpaces = 2; // 0 | 2
+      let currentOutputView = 'raw';
+      let baseIndentSpaces = 2;
 
       function showToast(message, variant = 'success') {
         toastText.textContent = message;
@@ -999,7 +1869,7 @@
         const chars = val.length;
         const lineWord = lines === 1 ? 'line' : 'lines';
         const charWord = chars === 1 ? 'char' : 'chars';
-        inputMetaBadge.textContent = `${lines} ${lineWord} · ${chars.toLocaleString('en-US')} ${charWord}`;
+        inputMetaFooter.textContent = `${lines} ${lineWord} · ${chars.toLocaleString('en-US')} ${charWord}`;
         updateLineNumbers(val, inputGutter);
       }
 
@@ -1008,28 +1878,28 @@
         sqlOutputHighlighted.innerHTML = highlightFormattedSql(formattedText);
         updateLineNumbers(formattedText, outputGutter);
 
-        // Update telemetry & summary pills
+        const lines = formattedText ? formattedText.split('\n').length : 0;
+        const chars = formattedText.length;
+        const lineWord = lines === 1 ? 'line' : 'lines';
+        const charWord = chars === 1 ? 'char' : 'chars';
+        outputMetaFooter.textContent = `${lines} ${lineWord} · ${chars.toLocaleString('en-US')} ${charWord}`;
+
         if (!formattedText) {
-          outputSummaryBadge.textContent = '0 statements';
           statusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
           statusText.textContent = 'Ready';
           return;
         }
 
         const cteLabel = stats.cteCount === 1 ? '1 CTE' : `${stats.cteCount} CTEs`;
-        const stmtLabel = stats.statementCount === 1 ? '1 statement' : `${stats.statementCount} statements`;
+        const stmtLabel = stats.statementCount === 1 ? '1 stmt' : `${stats.statementCount} stmts`;
         const primaryPart = stats.cteCount > 0 ? cteLabel : stmtLabel;
         const rowWord = stats.totalRows === 1 ? 'row' : 'rows';
-        const valPart = stats.valuesBlockCount > 0 ? ` · ${stats.totalRows} VALUES ${rowWord}` : '';
-        outputSummaryBadge.textContent = `${primaryPart}${valPart}`;
+        const valPart = stats.valuesBlockCount > 0 ? ` · ${stats.totalRows} ${rowWord}` : '';
 
         statusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.8)]';
-        statusText.textContent = `${elapsedMs} ms`;
+        statusText.textContent = `${primaryPart}${valPart} · ${elapsedMs} ms`;
       }
 
-      /**
-       * Executes the SQL formatting pipeline with tactile visual feedback.
-       */
       function executeFormatting(options = { silent: false }) {
         const rawSql = sqlInput.value;
         if (!rawSql.trim()) {
@@ -1051,15 +1921,13 @@
           setOutputContent(formattedSql, stats, elapsed);
 
           if (!options.silent) {
-            // Spawn refractive ripple ring on center button
             const ripple = document.createElement('span');
             ripple.className = 'jewel-ripple';
             formatExecuteBtn.appendChild(ripple);
             setTimeout(() => ripple.remove(), 680);
 
-            // Pulse output card border
             outputCard.classList.remove('output-flash');
-            void outputCard.offsetWidth; // trigger reflow
+            void outputCard.offsetWidth;
             outputCard.classList.add('output-flash');
 
             showToast(`SQL formatted in ${elapsed} ms`, 'success');
@@ -1067,20 +1935,153 @@
         } catch (err) {
           console.error('SQL Formatting error:', err);
           statusDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
-          statusText.textContent = 'Error';
+          statusText.textContent = 'Format error';
           showToast('Error formatting SQL', 'error');
         }
       }
 
       /* ========================================================================
-         5. EVENT LISTENERS (SCROLL SYNC, CURSOR SPECULAR, COPY, BASE INDENT)
+         5. THEME SWITCHER (LIGHT & DARK MODE)
          ======================================================================== */
-// ... existing code ... -->
-      // Copy Output SQL (iframe-safe execCommand fallback + Clipboard API)
+      function applyTheme(mode) {
+        const activeThemeClass = 'interactive-control inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium transition-all bg-white dark:bg-slate-800 text-[var(--text-primary)] shadow-sm';
+        const inactiveThemeClass = 'interactive-control inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]';
+
+        if (mode === 'light') {
+          htmlEl.classList.remove('dark');
+          lightThemeBtn.className = activeThemeClass;
+          darkThemeBtn.className = inactiveThemeClass;
+        } else {
+          htmlEl.classList.add('dark');
+          darkThemeBtn.className = activeThemeClass;
+          lightThemeBtn.className = inactiveThemeClass;
+        }
+
+        try {
+          localStorage.setItem('liquid-sql-theme', mode);
+        } catch (_) {
+          // Ignore storage errors in sandboxed iframes
+        }
+      }
+
+      lightThemeBtn.addEventListener('click', () => {
+        applyTheme('light');
+      });
+
+      darkThemeBtn.addEventListener('click', () => {
+        applyTheme('dark');
+      });
+
+      /* ========================================================================
+         6. BASE INDENT & VIEW MODE TOGGLES
+         ======================================================================== */
+      function setBaseIndent(spaces) {
+        baseIndentSpaces = spaces;
+        const activeClass = 'interactive-control px-2.5 py-1 rounded-full text-[11px] font-medium transition-all bg-white dark:bg-slate-800 text-[var(--text-primary)] shadow-sm';
+        const inactiveClass = 'interactive-control px-2.5 py-1 rounded-full text-[11px] font-medium transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]';
+
+        if (spaces === 2) {
+          indent2Btn.className = activeClass;
+          indent0Btn.className = inactiveClass;
+        } else {
+          indent0Btn.className = activeClass;
+          indent2Btn.className = inactiveClass;
+        }
+
+        if (sqlInput.value.trim()) {
+          executeFormatting({ silent: true });
+        }
+      }
+
+      indent2Btn.addEventListener('click', () => setBaseIndent(2));
+      indent0Btn.addEventListener('click', () => setBaseIndent(0));
+
+      function setOutputViewMode(mode) {
+        currentOutputView = mode;
+        const activeClass = 'interactive-control px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all bg-white dark:bg-slate-800 text-[var(--text-primary)] shadow-sm';
+        const inactiveClass = 'interactive-control px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]';
+
+        if (mode === 'raw') {
+          sqlOutput.classList.remove('hidden');
+          sqlOutputHighlighted.classList.add('hidden');
+          viewRawBtn.className = activeClass;
+          viewHighlightBtn.className = inactiveClass;
+          outputGutter.scrollTop = sqlOutput.scrollTop;
+        } else {
+          sqlOutput.classList.add('hidden');
+          sqlOutputHighlighted.classList.remove('hidden');
+          viewHighlightBtn.className = activeClass;
+          viewRawBtn.className = inactiveClass;
+          outputGutter.scrollTop = sqlOutputHighlighted.scrollTop;
+        }
+      }
+
+      viewRawBtn.addEventListener('click', () => setOutputViewMode('raw'));
+      viewHighlightBtn.addEventListener('click', () => setOutputViewMode('highlight'));
+
+      /* ========================================================================
+         7. INPUT / OUTPUT ACTIONS, SCROLL SYNC & SPECULAR CURSOR SHEEN
+         ======================================================================== */
+      sqlInput.addEventListener('input', updateInputStats);
+
+      sqlInput.addEventListener('scroll', () => {
+        inputGutter.scrollTop = sqlInput.scrollTop;
+      });
+
+      sqlOutput.addEventListener('scroll', () => {
+        outputGutter.scrollTop = sqlOutput.scrollTop;
+      });
+
+      sqlOutputHighlighted.addEventListener('scroll', () => {
+        outputGutter.scrollTop = sqlOutputHighlighted.scrollTop;
+      });
+
+      // Execute button click & Ctrl/Cmd + Enter shortcut
+      formatExecuteBtn.addEventListener('click', () => {
+        executeFormatting({ silent: false });
+      });
+
+      sqlInput.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          executeFormatting({ silent: false });
+        }
+      });
+
+      // Paste button
+      pasteInputBtn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const text = await navigator.clipboard.readText();
+            if (text) {
+              sqlInput.value = text;
+              updateInputStats();
+              executeFormatting({ silent: false });
+              return;
+            }
+          }
+          sqlInput.focus();
+          showToast('Press Ctrl+V to paste SQL', 'info');
+        } catch (_) {
+          sqlInput.focus();
+          showToast('Press Ctrl+V to paste SQL', 'info');
+        }
+      });
+
+      // Clear button
+      clearInputBtn.addEventListener('click', () => {
+        sqlInput.value = '';
+        updateInputStats();
+        setOutputContent('', { cteCount: 0, valuesBlockCount: 0, totalRows: 0, statementCount: 0 }, '0.0');
+        sqlInput.focus();
+        showToast('Cleared input and output', 'info');
+      });
+
+      // Copy button (with iframe-safe fallback)
       copyOutputBtn.addEventListener('click', async () => {
         const textToCopy = sqlOutput.value;
         if (!textToCopy) {
-          showToast('No formatted SQL to copy', 'info');
+          showToast('Nothing to copy yet', 'info');
           return;
         }
 
@@ -1097,6 +2098,7 @@
         if (!copied) {
           const prevMode = currentOutputView;
           if (prevMode === 'highlight') setOutputViewMode('raw');
+          sqlOutput.focus();
           sqlOutput.select();
           sqlOutput.setSelectionRange(0, textToCopy.length);
           copied = document.execCommand('copy');
@@ -1113,18 +2115,18 @@
           setTimeout(() => {
             copyIcon.classList.remove('hidden');
             checkIcon.classList.add('hidden');
-            copyBtnLabel.textContent = 'Copy SQL';
+            copyBtnLabel.textContent = 'Copy';
           }, 1800);
         } else {
-          showToast('Unable to copy text automatically', 'error');
+          showToast('Could not copy automatically', 'error');
         }
       });
 
-      // Download .sql file
+      // Download .sql button
       downloadOutputBtn.addEventListener('click', () => {
         const content = sqlOutput.value;
         if (!content) {
-          showToast('Formatted SQL output is empty', 'info');
+          showToast('No formatted SQL to download', 'info');
           return;
         }
         const blob = new Blob([content], { type: 'application/sql;charset=utf-8' });
@@ -1136,69 +2138,36 @@
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
-        showToast('Downloading formatted_query.sql', 'success');
+        showToast('Downloaded formatted_query.sql', 'success');
       });
 
-      // Clear Input
-      clearInputBtn.addEventListener('click', () => {
-        sqlInput.value = '';
-        updateInputStats();
-        setOutputContent('', { cteCount: 0, valuesBlockCount: 0, totalRows: 0, statementCount: 0 }, '0.0');
-        sqlInput.focus();
-        showToast('Editor cleared', 'info');
+      // Cursor-reactive specular sheen on glass panels
+      document.querySelectorAll('.liquid-glass').forEach((panel) => {
+        panel.addEventListener('mousemove', (e) => {
+          const rect = panel.getBoundingClientRect();
+          panel.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          panel.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
       });
-
-      // Paste from Clipboard
-      pasteInputBtn.addEventListener('click', async () => {
-        try {
-          if (navigator.clipboard && navigator.clipboard.readText) {
-            const text = await navigator.clipboard.readText();
-            if (text) {
-              sqlInput.value = text;
-              updateInputStats();
-              executeFormatting({ silent: false });
-              return;
-            }
-          }
-          sqlInput.focus();
-          showToast('Press Ctrl / ⌘ + V to paste SQL', 'info');
-        } catch (_) {
-          sqlInput.focus();
-          showToast('Press Ctrl / ⌘ + V to paste SQL', 'info');
-        }
-      });
-
-      // Base Indent Segmented Toggle (0 Spaces / 2 Spaces)
-      function setBaseIndent(spaces) {
-        baseIndentSpaces = spaces;
-        const activeClass = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all bg-white dark:bg-slate-800 text-[var(--text-primary)] shadow-sm';
-        const inactiveClass = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-all text-[var(--text-secondary)] hover:text-[var(--text-primary)]';
-
-        if (spaces === 0) {
-          indent0Btn.className = activeClass;
-          indent2Btn.className = inactiveClass;
-        } else {
-          indent2Btn.className = activeClass;
-          indent0Btn.className = inactiveClass;
-        }
-
-        if (sqlInput.value.trim()) {
-          executeFormatting({ silent: true });
-        }
-      }
-
-      indent0Btn.addEventListener('click', () => setBaseIndent(0));
-      indent2Btn.addEventListener('click', () => setBaseIndent(2));
 
       /* ========================================================================
-         6. INITIALIZATION ON PAGE LOAD (EMPTY STATE)
+         8. INITIALIZE CLEAN EMPTY STATE & SAVED THEME
          ======================================================================== */
-      window.addEventListener('DOMContentLoaded', () => {
-        sqlInput.value = '';
-        sqlOutput.value = '';
-        updateInputStats();
-        updateLineNumbers('', outputGutter);
-      });
+      let savedTheme = 'dark';
+      try {
+        const stored = localStorage.getItem('liquid-sql-theme');
+        if (stored === 'light' || stored === 'dark') {
+          savedTheme = stored;
+        }
+      } catch (_) {
+        savedTheme = 'dark';
+      }
+      applyTheme(savedTheme);
+
+      sqlInput.value = '';
+      sqlOutput.value = '';
+      updateInputStats();
+      setOutputContent('', { cteCount: 0, valuesBlockCount: 0, totalRows: 0, statementCount: 0 }, '0.0');
     })();
   </script>
 </body>
